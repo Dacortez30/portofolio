@@ -5,53 +5,51 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Portofolio Jaffray — Full-Stack Web Developer dengan keahlian PHP, Laravel, React, dan Python.">
     <meta name="author" content="Jaffray">
-    <title>Jaffray — Web Developer (PHP, Laravel, React, Python)</title>
+    <title>Jaffray — Full-Stack Web Developer</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --bg: #0b0d10;
-            --bg-subtle: #111419;
-            --surface: #14181f;
-            --surface-hover: #191e27;
-            --border: #232934;
-            --border-strong: #323a48;
-            --text: #f1f3f5;
-            --text-secondary: #a1a8b3;
-            --text-muted: #6e7683;
+            --bg: #0b0d11;
+            --bg-elevated: #11151c;
+            --surface: #151a22;
+            --surface-hover: #1b212c;
+            --border: #232a36;
+            --border-strong: #323c4d;
+            --text: #f3f4f6;
+            --text-secondary: #a1a9b8;
+            --text-muted: #6c7586;
             --accent: #10b981;
+            --accent-2: #0ea5e9;
             --accent-soft: rgba(16, 185, 129, 0.12);
             --accent-text: #34d399;
-            --btn-primary-bg: #f1f3f5;
-            --btn-primary-text: #0b0d10;
-            --btn-primary-hover: #ffffff;
-            --nav-bg: rgba(11, 13, 16, 0.85);
-            --code-bg: #0e1116;
-            --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.55);
+            --nav-bg: rgba(11, 13, 17, 0.86);
+            --code-bg: #0d1016;
+            --shadow-card: 0 14px 34px rgba(0, 0, 0, 0.28);
+            --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.6);
         }
 
         [data-theme="light"] {
-            --bg: #f7f7f5;
-            --bg-subtle: #efefec;
+            --bg: #f6f7f5;
+            --bg-elevated: #eceee9;
             --surface: #ffffff;
             --surface-hover: #fafafa;
-            --border: #e2e3df;
-            --border-strong: #c8cac4;
-            --text: #141619;
-            --text-secondary: #4a5058;
-            --text-muted: #767d87;
+            --border: #dfe2dc;
+            --border-strong: #c2c7be;
+            --text: #14171a;
+            --text-secondary: #4a515b;
+            --text-muted: #707885;
             --accent: #059669;
+            --accent-2: #0284c7;
             --accent-soft: rgba(5, 150, 105, 0.1);
             --accent-text: #047857;
-            --btn-primary-bg: #141619;
-            --btn-primary-text: #ffffff;
-            --btn-primary-hover: #272b30;
-            --nav-bg: rgba(247, 247, 245, 0.88);
-            --code-bg: #f3f4f2;
-            --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.14);
+            --nav-bg: rgba(246, 247, 245, 0.9);
+            --code-bg: #f1f3f0;
+            --shadow-card: 0 12px 28px rgba(15, 23, 42, 0.08);
+            --shadow-modal: 0 24px 64px rgba(15, 23, 42, 0.16);
         }
 
         *, *::before, *::after {
@@ -70,6 +68,7 @@
             background-color: var(--bg);
             color: var(--text);
             line-height: 1.65;
+            overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
             transition: background-color 0.2s ease, color 0.2s ease;
         }
@@ -90,44 +89,63 @@
 
         .container {
             width: 100%;
-            max-width: 1080px;
+            max-width: 1140px;
             margin: 0 auto;
             padding: 0 24px;
+        }
+
+        /* Subtle scroll reveal (plays once, never jarring) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.55s ease, transform 0.55s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         /* Header / Navbar */
         .site-header {
             position: sticky;
             top: 0;
-            z-index: 40;
+            z-index: 50;
             background: var(--nav-bg);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border);
         }
 
         .nav-inner {
+            height: 68px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            height: 64px;
+            gap: 20px;
         }
 
         .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
             font-weight: 700;
             font-size: 1.05rem;
             letter-spacing: -0.02em;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
         }
 
-        .brand-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--accent);
-            display: inline-block;
+        .brand-mark {
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            background: var(--accent-soft);
+            border: 1px solid var(--accent);
+            color: var(--accent-text);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.82rem;
+            font-weight: 700;
         }
 
         .nav-links {
@@ -136,16 +154,29 @@
             gap: 28px;
         }
 
-        .nav-links a {
+        .nav-link {
+            position: relative;
             font-size: 0.9rem;
             font-weight: 500;
             color: var(--text-secondary);
+            padding: 6px 0;
             transition: color 0.15s ease;
         }
 
-        .nav-links a:hover,
-        .nav-links a:focus-visible {
+        .nav-link:hover,
+        .nav-link.active {
             color: var(--text);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -2px;
+            height: 2px;
+            border-radius: 2px;
+            background: var(--accent);
         }
 
         .nav-actions {
@@ -155,8 +186,8 @@
         }
 
         .icon-btn {
-            width: 36px;
-            height: 36px;
+            width: 38px;
+            height: 38px;
             border-radius: 8px;
             border: 1px solid var(--border);
             background: var(--surface);
@@ -164,12 +195,29 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+            transition: border-color 0.15s ease, color 0.15s ease;
         }
 
         .icon-btn:hover {
             border-color: var(--border-strong);
             color: var(--text);
+        }
+
+        .nav-cta {
+            padding: 9px 16px;
+            border-radius: 8px;
+            background: var(--accent);
+            color: #062117;
+            font-size: 0.86rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: filter 0.15s ease, transform 0.15s ease;
+        }
+
+        .nav-cta:hover {
+            filter: brightness(1.08);
         }
 
         .menu-toggle {
@@ -179,8 +227,8 @@
         .mobile-nav {
             display: none;
             border-top: 1px solid var(--border);
-            padding: 12px 24px 18px;
             background: var(--bg);
+            padding: 14px 24px 20px;
         }
 
         .mobile-nav.open {
@@ -192,77 +240,22 @@
         .mobile-nav a {
             padding: 8px 0;
             font-size: 0.95rem;
-            color: var(--text-secondary);
             font-weight: 500;
-        }
-
-        /* Hero */
-        .hero {
-            padding: 84px 0 72px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1.25fr 0.85fr;
-            gap: 48px;
-            align-items: start;
-        }
-
-        .availability {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 5px 12px;
-            border-radius: 999px;
-            border: 1px solid var(--border);
-            background: var(--surface);
-            font-size: 0.8rem;
             color: var(--text-secondary);
-            margin-bottom: 24px;
         }
 
-        .availability-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--accent);
-            box-shadow: 0 0 0 3px var(--accent-soft);
-        }
-
-        .hero h1 {
-            font-size: clamp(2.15rem, 4.2vw, 3.2rem);
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            line-height: 1.14;
-            margin-bottom: 18px;
-        }
-
-        .hero-lead {
-            font-size: 1.06rem;
-            color: var(--text-secondary);
-            max-width: 56ch;
-            margin-bottom: 28px;
-        }
-
-        .hero-cta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 32px;
-        }
-
+        /* Buttons */
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            padding: 11px 20px;
-            border-radius: 8px;
+            padding: 12px 22px;
+            border-radius: 9px;
             font-size: 0.92rem;
             font-weight: 600;
             border: 1px solid transparent;
-            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+            transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, filter 0.15s ease;
         }
 
         .btn:active {
@@ -270,12 +263,13 @@
         }
 
         .btn-primary {
-            background: var(--btn-primary-bg);
-            color: var(--btn-primary-text);
+            background: var(--accent);
+            color: #052016;
+            font-weight: 700;
         }
 
         .btn-primary:hover {
-            background: var(--btn-primary-hover);
+            filter: brightness(1.08);
         }
 
         .btn-secondary {
@@ -289,148 +283,459 @@
             background: var(--surface-hover);
         }
 
-        .social-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
+        /* Hero Section (2-column asymmetric like reference, cleanly styled) */
+        .hero {
+            padding: 72px 0 80px;
+            border-bottom: 1px solid var(--border);
+            background: radial-gradient(circle at 82% 18%, rgba(16, 185, 129, 0.06), transparent 42%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 0.85fr;
+            gap: 48px;
             align-items: center;
         }
 
-        .social-link {
+        .status-badge {
             display: inline-flex;
             align-items: center;
-            gap: 7px;
-            font-size: 0.88rem;
-            color: var(--text-muted);
-            transition: color 0.15s ease;
+            gap: 9px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 22px;
         }
 
-        .social-link:hover {
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+
+        .hero-intro {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 5vw, 3.6rem);
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            line-height: 1.08;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 .accent-word {
+            color: var(--accent-text);
+        }
+
+        .hero-desc {
+            font-size: 1.04rem;
+            color: var(--text-secondary);
+            max-width: 56ch;
+            margin-bottom: 28px;
+        }
+
+        .hero-desc strong {
             color: var(--text);
+            font-weight: 600;
         }
 
-        /* Spec Sheet Card in Hero */
-        .spec-card {
+        .hero-cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 34px;
+        }
+
+        /* 4 Mini Pillar Cards in Hero */
+        .hero-pillars {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .pillar-card {
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 12px;
-            overflow: hidden;
+            padding: 16px 12px;
+            text-align: center;
+            transition: border-color 0.2s ease, transform 0.2s ease;
         }
 
-        .spec-header {
-            padding: 12px 18px;
-            border-bottom: 1px solid var(--border);
+        .pillar-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .pillar-icon {
+            width: 42px;
+            height: 42px;
+            margin: 0 auto 10px;
+            border-radius: 10px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            color: var(--accent-text);
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            background: var(--bg-subtle);
-            font-size: 0.78rem;
-            color: var(--text-muted);
+            justify-content: center;
         }
 
-        .spec-body {
-            padding: 6px 18px;
-        }
-
-        .spec-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 16px;
-            padding: 13px 0;
-            border-bottom: 1px solid var(--border);
-            font-size: 0.88rem;
-        }
-
-        .spec-row:last-child {
-            border-bottom: none;
-        }
-
-        .spec-key {
-            color: var(--text-muted);
-            font-size: 0.8rem;
-            flex-shrink: 0;
-        }
-
-        .spec-val {
-            text-align: right;
-            font-weight: 500;
+        .pillar-label {
+            font-size: 0.82rem;
+            font-weight: 600;
             color: var(--text);
         }
 
-        .stack-pills {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: flex-end;
-            gap: 6px;
+        .pillar-sub {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 2px;
         }
 
-        .pill {
-            font-size: 0.76rem;
-            padding: 3px 9px;
-            border-radius: 6px;
-            background: var(--code-bg);
+        /* Right Hero Profile Card */
+        .profile-card {
+            background: var(--surface);
             border: 1px solid var(--border);
-            color: var(--text-secondary);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow-card);
         }
 
-        /* Sections */
+        .profile-avatar-wrap {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: linear-gradient(145deg, var(--bg-elevated), var(--code-bg));
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-avatar-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            position: relative;
+            z-index: 2;
+        }
+
+        .avatar-fallback {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .avatar-monogram {
+            width: 82px;
+            height: 82px;
+            border-radius: 20px;
+            background: var(--accent-soft);
+            border: 1px solid var(--accent);
+            color: var(--accent-text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            font-weight: 800;
+        }
+
+        .avatar-caption {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+
+        .profile-meta {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .profile-meta h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .profile-meta p {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--accent-text);
+        }
+
+        .profile-box {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 14px 16px;
+            text-align: center;
+        }
+
+        .profile-box-title {
+            font-size: 0.86rem;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .profile-box-sub {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .profile-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 7px;
+            background: var(--accent-soft);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            color: var(--accent-text);
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        /* Sections & Centered Headers (matching reference rhythm) */
         section {
-            padding: 76px 0;
+            padding: 84px 0;
             border-bottom: 1px solid var(--border);
         }
 
-        section:last-of-type {
-            border-bottom: none;
+        .section-alt {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.015) 0%, transparent 100%);
         }
 
-        .section-head {
+        [data-theme="light"] .section-alt {
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.02) 0%, transparent 100%);
+        }
+
+        .section-header-center {
+            text-align: center;
+            margin-bottom: 52px;
+        }
+
+        .kicker-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 12px;
+        }
+
+        .kicker-line {
+            width: 44px;
+            height: 1px;
+            background: var(--border-strong);
+        }
+
+        .kicker-label {
+            font-size: 0.76rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent-text);
+        }
+
+        .section-title-lg {
+            font-size: clamp(1.8rem, 3.6vw, 2.5rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.98rem;
+            max-width: 56ch;
+            margin: 0 auto;
+        }
+
+        /* Section 2: Background Timeline (Left) + Skills Grid (Right) */
+        .edu-skills-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 44px;
+            align-items: start;
+        }
+
+        .col-heading {
+            font-size: 1.2rem;
+            font-weight: 700;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 26px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .col-heading svg {
+            color: var(--accent-text);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 28px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 6px;
+            bottom: 6px;
+            width: 2px;
+            background: var(--border-strong);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -26px;
+            top: 22px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid var(--bg);
+        }
+
+        .timeline-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            transition: border-color 0.2s ease;
+        }
+
+        .timeline-card:hover {
+            border-color: var(--border-strong);
+        }
+
+        .timeline-top {
             display: flex;
             flex-wrap: wrap;
+            align-items: center;
             justify-content: space-between;
-            align-items: flex-end;
-            gap: 16px;
-            margin-bottom: 36px;
-        }
-
-        .section-kicker {
-            font-size: 0.78rem;
-            color: var(--accent-text);
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
+            gap: 8px;
             margin-bottom: 6px;
-            display: block;
         }
 
-        .section-title {
-            font-size: clamp(1.55rem, 2.8vw, 2rem);
+        .timeline-title {
+            font-size: 1.02rem;
             font-weight: 700;
-            letter-spacing: -0.025em;
-            line-height: 1.2;
         }
 
-        .section-desc {
+        .timeline-badge {
+            font-size: 0.74rem;
+            color: var(--accent-text);
+            background: var(--accent-soft);
+            padding: 3px 9px;
+            border-radius: 6px;
+        }
+
+        .timeline-role {
+            font-size: 0.85rem;
             color: var(--text-secondary);
-            font-size: 0.95rem;
-            max-width: 52ch;
-            margin-top: 8px;
+            font-weight: 600;
+            margin-bottom: 6px;
         }
 
-        /* Filter Tabs */
+        .timeline-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        /* 3x3 Tech Stack Icon Grid */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .tech-tile {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px 12px;
+            text-align: center;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .tech-tile:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .tech-badge-icon {
+            width: 44px;
+            height: 44px;
+            margin: 0 auto 10px;
+            border-radius: 10px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--accent-text);
+        }
+
+        .tech-name {
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .tech-cat {
+            font-size: 0.73rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* Portfolio Section */
         .filter-bar {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 26px;
         }
 
         .filter-btn {
-            padding: 7px 14px;
-            border-radius: 7px;
+            padding: 9px 18px;
+            border-radius: 9px;
             border: 1px solid var(--border);
-            background: transparent;
+            background: var(--surface);
             color: var(--text-secondary);
-            font-size: 0.84rem;
-            font-weight: 500;
+            font-size: 0.86rem;
+            font-weight: 600;
             transition: all 0.15s ease;
         }
 
@@ -440,12 +745,11 @@
         }
 
         .filter-btn.active {
-            background: var(--btn-primary-bg);
-            color: var(--btn-primary-text);
-            border-color: var(--btn-primary-bg);
+            background: var(--accent);
+            color: #052016;
+            border-color: var(--accent);
         }
 
-        /* Projects Grid */
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -455,16 +759,18 @@
         .project-card {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 12px;
+            border-radius: 14px;
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            transition: border-color 0.2s ease, transform 0.2s ease;
+            cursor: pointer;
+            transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
         }
 
         .project-card:hover {
             border-color: var(--border-strong);
-            transform: translateY(-2px);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card);
         }
 
         .project-card.hidden-card {
@@ -479,23 +785,31 @@
             position: relative;
         }
 
-        .project-thumb img {
+        .project-thumb img,
+        .project-thumb svg {
             width: 100%;
             height: 100%;
             object-fit: cover;
             object-position: top center;
             display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover .project-thumb img,
+        .project-card:hover .project-thumb svg {
+            transform: scale(1.03);
         }
 
         .project-badge {
             position: absolute;
             top: 10px;
-            left: 10px;
+            right: 10px;
             font-size: 0.72rem;
-            padding: 3px 8px;
-            border-radius: 5px;
-            background: rgba(11, 13, 16, 0.82);
-            color: #f1f3f5;
+            font-weight: 600;
+            padding: 4px 9px;
+            border-radius: 999px;
+            background: rgba(11, 13, 17, 0.84);
+            color: #f3f4f6;
             border: 1px solid rgba(255, 255, 255, 0.14);
         }
 
@@ -507,20 +821,19 @@
         }
 
         .project-meta {
-            font-size: 0.76rem;
-            color: var(--text-muted);
+            font-size: 0.75rem;
+            color: var(--accent-text);
             margin-bottom: 6px;
         }
 
         .project-title {
             font-size: 1.08rem;
-            font-weight: 600;
-            letter-spacing: -0.01em;
+            font-weight: 700;
             margin-bottom: 8px;
         }
 
         .project-summary {
-            font-size: 0.9rem;
+            font-size: 0.89rem;
             color: var(--text-secondary);
             margin-bottom: 16px;
             flex: 1;
@@ -530,7 +843,16 @@
             display: flex;
             flex-wrap: wrap;
             gap: 6px;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
+        }
+
+        .pill {
+            font-size: 0.74rem;
+            padding: 3px 9px;
+            border-radius: 6px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
         }
 
         .project-footer {
@@ -539,11 +861,11 @@
             justify-content: space-between;
             padding-top: 14px;
             border-top: 1px solid var(--border);
-            gap: 12px;
+            gap: 10px;
         }
 
         .text-link {
-            font-size: 0.86rem;
+            font-size: 0.85rem;
             font-weight: 600;
             color: var(--text);
             display: inline-flex;
@@ -554,7 +876,7 @@
             padding: 0;
         }
 
-        .text-link:hover {
+        .project-card:hover .text-link {
             color: var(--accent-text);
         }
 
@@ -570,144 +892,178 @@
             color: var(--text);
         }
 
-        /* Tech Stack Matrix (No fake % bars) */
-        .stack-grid {
+        /* Section 4: Interactive Flip Cards (Kapabilitas & Layanan Pengembangan) */
+        .flip-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
         }
 
-        .stack-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
+        .flip-card {
+            perspective: 1000px;
+            height: 310px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .flip-card:hover .flip-card-inner,
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 14px;
             padding: 24px;
-        }
-
-        .stack-card-head {
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 10px;
+            flex-direction: column;
         }
 
-        .stack-card h3 {
-            font-size: 1.05rem;
-            font-weight: 600;
-        }
-
-        .stack-role {
-            font-size: 0.76rem;
-            color: var(--accent-text);
-            background: var(--accent-soft);
-            padding: 3px 8px;
-            border-radius: 5px;
-        }
-
-        .stack-card p {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            margin-bottom: 16px;
-        }
-
-        .stack-items {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 7px;
-        }
-
-        .tooling-bar {
-            margin-top: 20px;
-            padding: 18px 22px;
-            background: var(--bg-subtle);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-        }
-
-        .tooling-label {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--text-secondary);
-        }
-
-        /* About & Principles */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 40px;
-            align-items: start;
-        }
-
-        .about-prose p {
-            color: var(--text-secondary);
-            margin-bottom: 16px;
-            font-size: 0.96rem;
-        }
-
-        .about-prose p:last-child {
-            margin-bottom: 0;
-        }
-
-        .workflow-list {
-            border: 1px solid var(--border);
-            border-radius: 12px;
+        .flip-front {
             background: var(--surface);
+            border: 1px solid var(--border);
+        }
+
+        .flip-back {
+            transform: rotateY(180deg);
+            background: var(--bg-elevated);
+            border: 1px solid var(--accent);
+        }
+
+        .flip-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .flip-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 11px;
+            background: var(--accent-soft);
+            border: 1px solid rgba(16, 185, 129, 0.28);
+            color: var(--accent-text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .flip-tag {
+            font-size: 0.74rem;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        .flip-front h3,
+        .flip-back h3 {
+            font-size: 1.12rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .flip-front p {
+            font-size: 0.89rem;
+            color: var(--text-secondary);
+            flex: 1;
+        }
+
+        .flip-hint {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .flip-back ul {
+            list-style: none;
+            margin-top: 10px;
+            flex: 1;
+        }
+
+        .flip-back li {
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+            padding-left: 16px;
+            position: relative;
+            margin-bottom: 8px;
+        }
+
+        .flip-back li::before {
+            content: '›';
+            position: absolute;
+            left: 0;
+            color: var(--accent-text);
+            font-weight: 700;
+        }
+
+        /* Contact CTA + Form Banner */
+        .contact-banner {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 44px;
+            position: relative;
             overflow: hidden;
         }
 
-        .workflow-item {
-            padding: 18px 20px;
-            border-bottom: 1px solid var(--border);
+        .contact-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
         }
 
-        .workflow-item:last-child {
-            border-bottom: none;
-        }
-
-        .workflow-title {
-            font-size: 0.94rem;
-            font-weight: 600;
-            margin-bottom: 4px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .workflow-num {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-        }
-
-        .workflow-item p {
-            font-size: 0.86rem;
-            color: var(--text-secondary);
-        }
-
-        /* Contact Section */
         .contact-grid {
             display: grid;
-            grid-template-columns: 0.9fr 1.1fr;
-            gap: 36px;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 38px;
             align-items: start;
+        }
+
+        .contact-banner h2 {
+            font-size: clamp(1.7rem, 3vw, 2.3rem);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            margin-bottom: 12px;
+        }
+
+        .contact-lead {
+            color: var(--text-secondary);
+            font-size: 0.96rem;
+            margin-bottom: 24px;
         }
 
         .contact-methods {
             display: flex;
             flex-direction: column;
-            gap: 12px;
-            margin-top: 22px;
+            gap: 10px;
         }
 
         .contact-box {
-            padding: 14px 16px;
+            padding: 13px 15px;
             border: 1px solid var(--border);
             border-radius: 10px;
-            background: var(--surface);
+            background: var(--bg-elevated);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -715,53 +1071,46 @@
         }
 
         .contact-box-label {
-            font-size: 0.76rem;
+            font-size: 0.72rem;
             color: var(--text-muted);
             display: block;
         }
 
         .contact-box-value {
-            font-size: 0.92rem;
-            font-weight: 500;
+            font-size: 0.9rem;
+            font-weight: 600;
         }
 
         .copy-btn {
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             padding: 5px 10px;
             border-radius: 6px;
             border: 1px solid var(--border);
-            background: var(--bg-subtle);
+            background: var(--surface);
             color: var(--text-secondary);
         }
 
         .copy-btn:hover {
-            color: var(--text);
             border-color: var(--border-strong);
+            color: var(--text);
         }
 
-        .contact-form {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 24px;
-        }
-
-        .form-row {
+        .contact-form .form-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 14px;
+            gap: 12px;
         }
 
         .field {
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         .field label {
             display: block;
-            font-size: 0.84rem;
-            font-weight: 500;
-            margin-bottom: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
             color: var(--text-secondary);
+            margin-bottom: 5px;
         }
 
         .field input,
@@ -773,8 +1122,7 @@
             background: var(--bg);
             color: var(--text);
             font-family: inherit;
-            font-size: 0.92rem;
-            transition: border-color 0.15s ease;
+            font-size: 0.9rem;
         }
 
         .field input:focus,
@@ -787,7 +1135,7 @@
             margin-top: 12px;
             padding: 10px 12px;
             border-radius: 8px;
-            font-size: 0.86rem;
+            font-size: 0.85rem;
             background: var(--accent-soft);
             color: var(--accent-text);
             display: none;
@@ -799,26 +1147,47 @@
 
         /* Footer */
         .site-footer {
-            border-top: 1px solid var(--border);
-            padding: 28px 0;
-            font-size: 0.85rem;
-            color: var(--text-muted);
+            padding: 42px 0;
         }
 
-        .footer-inner {
+        .footer-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .footer-brand-desc {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 10px;
+        }
+
+        .footer-bottom {
+            padding-top: 20px;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
         }
 
-        /* Project Detail Modal */
+        /* Project Pop-up Modal */
         .modal-backdrop {
             position: fixed;
             inset: 0;
-            z-index: 60;
-            background: rgba(0, 0, 0, 0.65);
+            z-index: 70;
+            background: rgba(0, 0, 0, 0.72);
             display: none;
             align-items: center;
             justify-content: center;
@@ -831,7 +1200,7 @@
 
         .modal-dialog {
             width: 100%;
-            max-width: 620px;
+            max-width: 680px;
             background: var(--surface);
             border: 1px solid var(--border-strong);
             border-radius: 14px;
@@ -856,10 +1225,28 @@
             overflow-y: auto;
         }
 
+        .modal-preview {
+            aspect-ratio: 16 / 9;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--code-bg);
+            overflow: hidden;
+            margin-bottom: 18px;
+        }
+
+        .modal-preview img,
+        .modal-preview svg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+        }
+
         .modal-body h4 {
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             text-transform: uppercase;
-            letter-spacing: 0.04em;
+            letter-spacing: 0.05em;
             color: var(--text-muted);
             margin: 18px 0 8px;
         }
@@ -874,21 +1261,68 @@
             margin-bottom: 6px;
         }
 
+        .modal-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .modal-footer {
+            padding: 12px 22px;
+            border-top: 1px solid var(--border);
+            background: var(--bg-elevated);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .modal-nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 7px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-secondary);
+            font-size: 0.82rem;
+            font-weight: 500;
+        }
+
+        .modal-nav-btn:hover:not(:disabled) {
+            border-color: var(--border-strong);
+            color: var(--text);
+        }
+
+        .modal-nav-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .modal-counter {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
         /* Responsive */
-        @media (max-width: 900px) {
+        @media (max-width: 960px) {
             .hero-grid,
-            .about-grid,
+            .edu-skills-grid,
             .contact-grid {
                 grid-template-columns: 1fr;
             }
 
-            .projects-grid {
+            .projects-grid,
+            .flip-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
 
         @media (max-width: 680px) {
-            .nav-links {
+            .nav-links,
+            .nav-cta {
                 display: none;
             }
 
@@ -897,35 +1331,44 @@
             }
 
             .hero {
-                padding: 56px 0 52px;
+                padding: 48px 0 56px;
             }
 
             section {
-                padding: 56px 0;
+                padding: 60px 0;
+            }
+
+            .hero-pillars {
+                grid-template-columns: repeat(2, 1fr);
             }
 
             .projects-grid,
-            .stack-grid,
-            .form-row {
+            .flip-grid,
+            .contact-form .form-row {
                 grid-template-columns: 1fr;
+            }
+
+            .contact-banner {
+                padding: 26px 20px;
             }
         }
     </style>
 </head>
 <body>
-    <!-- Header -->
+    <!-- Sticky Header -->
     <header class="site-header">
         <div class="container nav-inner">
             <a href="#home" class="brand">
-                <span class="brand-dot" aria-hidden="true"></span>
-                <span class="mono">jaffray.dev</span>
+                <span class="brand-mark mono">J</span>
+                <span>jaffray.dev</span>
             </a>
 
             <nav class="nav-links" aria-label="Navigasi utama">
-                <a href="#projects">Proyek</a>
-                <a href="#stack">Tech Stack</a>
-                <a href="#about">Tentang</a>
-                <a href="#contact">Kontak</a>
+                <a href="#home" class="nav-link active" data-nav>Beranda</a>
+                <a href="#skills" class="nav-link" data-nav>Fondasi &amp; Stack</a>
+                <a href="#portfolio" class="nav-link" data-nav>Proyek</a>
+                <a href="#capabilities" class="nav-link" data-nav>Kapabilitas</a>
+                <a href="#contact" class="nav-link" data-nav>Kontak</a>
             </nav>
 
             <div class="nav-actions">
@@ -939,6 +1382,8 @@
                     </svg>
                 </button>
 
+                <a href="#contact" class="nav-cta">Hubungi Saya</a>
+
                 <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Buka menu navigasi" aria-expanded="false">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                         <path d="M4 7h16M4 12h16M4 17h16"></path>
@@ -948,107 +1393,240 @@
         </div>
 
         <nav class="mobile-nav" id="mobile-nav" aria-label="Navigasi mobile">
-            <a href="#projects">Proyek</a>
-            <a href="#stack">Tech Stack</a>
-            <a href="#about">Tentang</a>
+            <a href="#home">Beranda</a>
+            <a href="#skills">Fondasi &amp; Stack</a>
+            <a href="#portfolio">Proyek</a>
+            <a href="#capabilities">Kapabilitas</a>
             <a href="#contact">Kontak</a>
         </nav>
     </header>
 
     <main>
-        <!-- Hero -->
+        <!-- Hero Section -->
         <section class="hero" id="home">
             <div class="container hero-grid">
                 <div>
-                    <div class="availability">
-                        <span class="availability-dot" aria-hidden="true"></span>
-                        <span>Terbuka untuk proyek freelance &amp; posisi Full-Stack Developer</span>
+                    <div class="status-badge">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span>Tersedia untuk proyek freelance &amp; kolaborasi tim</span>
                     </div>
 
-                    <h1>Jaffray — Full-Stack Web Developer.</h1>
+                    <p class="hero-intro">Halo, saya</p>
+                    <h1>Jaffray — <span class="accent-word">Full-Stack</span><br>Web Developer.</h1>
 
-                    <p class="hero-lead">
-                        Saya merancang dan membangun aplikasi web dari backend hingga antarmuka pengguna menggunakan
-                        <strong>PHP</strong>, <strong>Laravel</strong>, <strong>React</strong>, dan <strong>Python</strong>.
-                        Fokus pada struktur database yang rapi, API yang konsisten, serta UI yang cepat dan mudah dipakai.
+                    <p class="hero-desc">
+                        Membangun aplikasi web yang rapi dan terukur menggunakan <strong>PHP</strong>, <strong>Laravel</strong>,
+                        <strong>React</strong>, dan <strong>Python</strong>. Terbiasa mengerjakan proyek dari perancangan skema database,
+                        REST API, hingga antarmuka pengguna yang responsif.
                     </p>
 
                     <div class="hero-cta">
-                        <a href="#projects" class="btn btn-primary">
+                        <a href="#portfolio" class="btn btn-primary">
                             Lihat Proyek
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M5 12h14M12 5l7 7-7 7"></path>
                             </svg>
                         </a>
-                        <a href="#contact" class="btn btn-secondary">Hubungi Saya</a>
+                        <a href="#capabilities" class="btn btn-secondary">Lihat Kapabilitas</a>
                     </div>
 
-                    <div class="social-row">
-                        <a href="https://github.com/Dacortez30" target="_blank" rel="noopener noreferrer" class="social-link">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"></path>
-                            </svg>
-                            GitHub
-                        </a>
-                        <a href="#contact" class="social-link">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
-                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-                            </svg>
-                            Kirim Email
-                        </a>
+                    <!-- 4 Core Skill Pillars -->
+                    <div class="hero-pillars">
+                        <div class="pillar-card">
+                            <div class="pillar-icon mono">PHP</div>
+                            <div class="pillar-label">PHP &amp; Laravel</div>
+                            <div class="pillar-sub">Backend &amp; API</div>
+                        </div>
+                        <div class="pillar-card">
+                            <div class="pillar-icon mono">JSX</div>
+                            <div class="pillar-label">React</div>
+                            <div class="pillar-sub">SPA &amp; UI</div>
+                        </div>
+                        <div class="pillar-card">
+                            <div class="pillar-icon mono">PY</div>
+                            <div class="pillar-label">Python</div>
+                            <div class="pillar-sub">Otomasi &amp; Data</div>
+                        </div>
+                        <div class="pillar-card">
+                            <div class="pillar-icon mono">SQL</div>
+                            <div class="pillar-label">Database</div>
+                            <div class="pillar-sub">MySQL / Postgres</div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Developer Spec Sheet -->
-                <aside class="spec-card" aria-label="Ringkasan profil teknis">
-                    <div class="spec-header mono">
-                        <span>ringkasan-teknis.json</span>
-                        <span>ID · UTC+7</span>
+                <!-- Right Profile Card -->
+                <aside class="profile-card" aria-label="Kartu profil Jaffray">
+                    <div class="profile-avatar-wrap">
+                        <img src="foto/profile.jpg" alt="Foto profil Jaffray" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+                        <div class="avatar-fallback">
+                            <div class="avatar-monogram mono">J</div>
+                            <span class="avatar-caption mono">foto/profile.jpg (opsional)</span>
+                        </div>
                     </div>
-                    <div class="spec-body">
-                        <div class="spec-row">
-                            <span class="spec-key mono">Peran</span>
-                            <span class="spec-val">Full-Stack Web Developer</span>
-                        </div>
-                        <div class="spec-row">
-                            <span class="spec-key mono">Core Stack</span>
-                            <div class="stack-pills">
-                                <span class="pill mono">PHP</span>
-                                <span class="pill mono">Laravel</span>
-                                <span class="pill mono">React</span>
-                                <span class="pill mono">Python</span>
-                            </div>
-                        </div>
-                        <div class="spec-row">
-                            <span class="spec-key mono">Database</span>
-                            <span class="spec-val">MySQL, PostgreSQL</span>
-                        </div>
-                        <div class="spec-row">
-                            <span class="spec-key mono">Fokus</span>
-                            <span class="spec-val">Web App, REST API, Automation</span>
-                        </div>
-                        <div class="spec-row">
-                            <span class="spec-key mono">Status</span>
-                            <span class="spec-val" style="color: var(--accent-text);">Siap berkolaborasi</span>
-                        </div>
+
+                    <div class="profile-meta">
+                        <h2>Jaffray</h2>
+                        <p>Full-Stack Web Developer</p>
+                    </div>
+
+                    <div class="profile-box">
+                        <div class="profile-box-title">PHP · Laravel · React · Python</div>
+                        <div class="profile-box-sub">Web App, REST API &amp; Automation</div>
+                        <span class="profile-chip mono">Indonesia · Remote / Onsite</span>
                     </div>
                 </aside>
             </div>
         </section>
 
-        <!-- Projects -->
-        <section id="projects">
+        <!-- Section 2: Engineering Background (Left) & Tech Stack Grid (Right) -->
+        <section id="skills" class="section-alt">
             <div class="container">
-                <div class="section-head">
-                    <div>
-                        <span class="section-kicker mono">01 / Karya Pilihan</span>
-                        <h2 class="section-title">Proyek yang Pernah Dibangun</h2>
-                        <p class="section-desc">Pilihan aplikasi web, API, dan sistem otomasi yang mencerminkan cara saya menyusun arsitektur dan antarmuka.</p>
+                <div class="section-header-center reveal">
+                    <div class="kicker-row">
+                        <span class="kicker-line"></span>
+                        <span class="kicker-label mono">01 / Fondasi &amp; Teknologi</span>
+                        <span class="kicker-line"></span>
+                    </div>
+                    <h2 class="section-title-lg">Fokus &amp; Tech Stack</h2>
+                    <p class="section-subtitle">
+                        Kombinasi teknologi backend, frontend, dan script otomasi yang saya gunakan dalam membangun aplikasi.
+                    </p>
+                </div>
+
+                <div class="edu-skills-grid">
+                    <!-- Left: Technical Timeline / Workflow Pillars -->
+                    <div class="reveal">
+                        <h3 class="col-heading">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 20V10M18 20V4M6 20v-4"></path>
+                            </svg>
+                            Pendekatan Pengembangan
+                        </h3>
+
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <span class="timeline-dot" aria-hidden="true"></span>
+                                <div class="timeline-card">
+                                    <div class="timeline-top">
+                                        <h4 class="timeline-title">Arsitektur Backend &amp; Database</h4>
+                                        <span class="timeline-badge mono">PHP · Laravel</span>
+                                    </div>
+                                    <div class="timeline-role">Pemodelan Data &amp; RESTful API</div>
+                                    <p class="timeline-desc">
+                                        Menyusun skema tabel relasional, migrasi, otentikasi Sanctum/JWT, validasi input, dan kontrak API yang konsisten sebelum masuk ke layer tampilan.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="timeline-item">
+                                <span class="timeline-dot" aria-hidden="true"></span>
+                                <div class="timeline-card">
+                                    <div class="timeline-top">
+                                        <h4 class="timeline-title">Antarmuka Interaktif &amp; SPA</h4>
+                                        <span class="timeline-badge mono">React · JS</span>
+                                    </div>
+                                    <div class="timeline-role">Component Architecture &amp; State</div>
+                                    <p class="timeline-desc">
+                                        Membangun komponen UI modular dengan React, integrasi API asinkron, form validation, serta layout responsif untuk desktop dan mobile.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="timeline-item">
+                                <span class="timeline-dot" aria-hidden="true"></span>
+                                <div class="timeline-card">
+                                    <div class="timeline-top">
+                                        <h4 class="timeline-title">Otomasi &amp; Pengolahan Data</h4>
+                                        <span class="timeline-badge mono">Python</span>
+                                    </div>
+                                    <div class="timeline-role">Scripting, Scraping &amp; Microservice</div>
+                                    <p class="timeline-desc">
+                                        Menulis script Python untuk otomasi pekerjaan berulang, pembersihan data dengan Pandas, maupun service API ringan dengan FastAPI/Flask.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
+                    <!-- Right: 3x3 Tech Stack Grid -->
+                    <div class="reveal">
+                        <h3 class="col-heading">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="16 18 22 12 16 6"></polyline>
+                                <polyline points="8 6 2 12 8 18"></polyline>
+                            </svg>
+                            Teknologi Utama
+                        </h3>
+
+                        <div class="tech-grid">
+                            <div class="tech-tile">
+                                <div class="tech-badge-icon mono">PHP</div>
+                                <div class="tech-name">PHP 8</div>
+                                <div class="tech-cat">Server-side</div>
+                            </div>
+                            <div class="tech-tile">
+                                <div class="tech-badge-icon mono">LV</div>
+                                <div class="tech-name">Laravel</div>
+                                <div class="tech-cat">MVC &amp; API</div>
+                            </div>
+                            <div class="tech-tile">
+                                <div class="tech-badge-icon mono">RX</div>
+                                <div class="tech-name">React</div>
+                                <div class="tech-cat">Frontend SPA</div>
+                            </div>
+                            <div class="tech-tile">
+                                <div class="tech-badge-icon mono">PY</div>
+                                <div class="tech-name">Python</div>
+                                <div class="tech-cat">Automation</div>
+                            </div>
+                            <div class="tech-tile">
+                                <div class="tech-badge-icon mono">SQL</div>
+                                <div class="tech-name">MySQL</div>
+                                <div class="tech-cat">Database</div>
+                            </div>
+                            <div class="tech-tile">
+                                <div class="tech-badge-icon mono">PG</div>
+                                <div class="tech-name">PostgreSQL</div>
+                                <div class="tech-cat">Database</div>
+                            </div>
+                            <div class="tech-tile">
+                                <div class="tech-badge-icon mono">JS</div>
+                                <div class="tech-name">JavaScript</div>
+                                <div class="tech-cat">ES6+</div>
+                            </div>
+                            <div class="tech-tile">
+                                <div class="tech-badge-icon mono">TW</div>
+                                <div class="tech-name">Tailwind CSS</div>
+                                <div class="tech-cat">Styling</div>
+                            </div>
+                            <div class="tech-tile">
+                                <div class="tech-badge-icon mono">GIT</div>
+                                <div class="tech-name">Git &amp; REST</div>
+                                <div class="tech-cat">Workflow</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Portfolio / Projects with Filter & Pop-up Modal -->
+        <section id="portfolio">
+            <div class="container">
+                <div class="section-header-center reveal">
+                    <div class="kicker-row">
+                        <span class="kicker-line"></span>
+                        <span class="kicker-label mono">02 / Portofolio</span>
+                        <span class="kicker-line"></span>
+                    </div>
+                    <h2 class="section-title-lg">Proyek yang Pernah Dibangun</h2>
+                    <p class="section-subtitle">
+                        Klik kartu proyek mana saja untuk membuka pop-up detail arsitektur, fitur utama, dan tautan terkait.
+                    </p>
+
                     <div class="filter-bar" role="tablist" aria-label="Filter proyek berdasarkan teknologi">
-                        <button type="button" class="filter-btn active" data-filter="all">Semua</button>
+                        <button type="button" class="filter-btn active" data-filter="all">Semua Proyek</button>
                         <button type="button" class="filter-btn" data-filter="laravel">Laravel / PHP</button>
                         <button type="button" class="filter-btn" data-filter="react">React</button>
                         <button type="button" class="filter-btn" data-filter="python">Python</button>
@@ -1056,17 +1634,17 @@
                 </div>
 
                 <div class="projects-grid">
-                    <!-- Project 1: LaporinAja (Real screenshot + link) -->
-                    <article class="project-card" data-tags="laravel react php">
+                    <!-- Project 1: LaporinAja -->
+                    <article class="project-card reveal" data-project="laporinaja" data-tags="laravel react php">
                         <div class="project-thumb">
-                            <img src="foto/Screenshot 2026-04-22 171547.png" alt="Tampilan beranda platform pengaduan masyarakat LaporinAja" loading="lazy">
+                            <img src="foto/Screenshot 2026-04-22 171547.png" alt="Tampilan platform pengaduan masyarakat LaporinAja" loading="lazy">
                             <span class="project-badge mono">Live</span>
                         </div>
                         <div class="project-body">
                             <div class="project-meta mono">Web Application · Public Service</div>
                             <h3 class="project-title">LaporinAja — Platform Pengaduan</h3>
                             <p class="project-summary">
-                                Platform pengaduan dan aspirasi masyarakat dengan alur pengiriman laporan, pelacakan status penanganan, serta portal admin untuk verifikasi dan tindak lanjut.
+                                Platform pengaduan dan aspirasi masyarakat dengan alur pengiriman laporan, pelacakan status penanganan, serta portal admin verifikasi.
                             </p>
                             <div class="project-tags">
                                 <span class="pill mono">React</span>
@@ -1075,8 +1653,8 @@
                                 <span class="pill mono">REST API</span>
                             </div>
                             <div class="project-footer">
-                                <button type="button" class="text-link open-detail" data-project="laporinaja">
-                                    Detail arsitektur
+                                <button type="button" class="text-link">
+                                    Lihat detail pop-up
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M5 12h14M12 5l7 7-7 7"></path>
                                     </svg>
@@ -1092,27 +1670,27 @@
                     </article>
 
                     <!-- Project 2: Laravel + React Inventory & Order System -->
-                    <article class="project-card" data-tags="laravel react php">
+                    <article class="project-card reveal" data-project="inventory" data-tags="laravel react php">
                         <div class="project-thumb" aria-hidden="true">
                             <svg viewBox="0 0 400 250" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-                                <rect width="400" height="250" fill="#12161d"/>
-                                <rect x="20" y="20" width="360" height="210" rx="8" fill="#171c25" stroke="#28303d"/>
-                                <rect x="20" y="20" width="360" height="28" rx="8" fill="#1c222d"/>
+                                <rect width="400" height="250" fill="#10141b"/>
+                                <rect x="20" y="20" width="360" height="210" rx="8" fill="#161b24" stroke="#262e3c"/>
+                                <rect x="20" y="20" width="360" height="28" rx="8" fill="#1b222d"/>
                                 <circle cx="36" cy="34" r="4" fill="#3a4354"/>
                                 <circle cx="50" cy="34" r="4" fill="#3a4354"/>
                                 <circle cx="64" cy="34" r="4" fill="#3a4354"/>
-                                <rect x="34" y="64" width="84" height="150" rx="5" fill="#12161d" stroke="#232a36"/>
+                                <rect x="34" y="64" width="84" height="150" rx="5" fill="#10141b" stroke="#232a36"/>
                                 <rect x="44" y="78" width="64" height="8" rx="3" fill="#2c3545"/>
-                                <rect x="44" y="96" width="52" height="7" rx="3" fill="#10b981" fill-opacity="0.55"/>
+                                <rect x="44" y="96" width="52" height="7" rx="3" fill="#10b981" fill-opacity="0.6"/>
                                 <rect x="44" y="112" width="58" height="7" rx="3" fill="#232a36"/>
                                 <rect x="44" y="128" width="48" height="7" rx="3" fill="#232a36"/>
-                                <rect x="132" y="64" width="110" height="54" rx="5" fill="#12161d" stroke="#232a36"/>
+                                <rect x="132" y="64" width="110" height="54" rx="5" fill="#10141b" stroke="#232a36"/>
                                 <rect x="144" y="76" width="44" height="7" rx="3" fill="#3a4354"/>
                                 <rect x="144" y="92" width="68" height="12" rx="3" fill="#e5e7eb" fill-opacity="0.8"/>
-                                <rect x="254" y="64" width="112" height="54" rx="5" fill="#12161d" stroke="#232a36"/>
+                                <rect x="254" y="64" width="112" height="54" rx="5" fill="#10141b" stroke="#232a36"/>
                                 <rect x="266" y="76" width="50" height="7" rx="3" fill="#3a4354"/>
                                 <rect x="266" y="92" width="60" height="12" rx="3" fill="#10b981" fill-opacity="0.8"/>
-                                <rect x="132" y="130" width="234" height="84" rx="5" fill="#12161d" stroke="#232a36"/>
+                                <rect x="132" y="130" width="234" height="84" rx="5" fill="#10141b" stroke="#232a36"/>
                                 <line x1="144" y1="154" x2="354" y2="154" stroke="#232a36"/>
                                 <line x1="144" y1="176" x2="354" y2="176" stroke="#232a36"/>
                                 <line x1="144" y1="198" x2="354" y2="198" stroke="#232a36"/>
@@ -1128,7 +1706,7 @@
                             <div class="project-meta mono">Backend API &amp; SPA Dashboard</div>
                             <h3 class="project-title">Sistem Inventaris &amp; Manajemen Order</h3>
                             <p class="project-summary">
-                                Backend RESTful API berbasis Laravel dengan otentikasi token Sanctum, pencatatan mutasi stok, role-based access control, dan antarmuka React untuk operasional.
+                                Backend RESTful API berbasis Laravel dengan otentikasi token Sanctum, mutasi stok atomik, dan dashboard React untuk operasional harian.
                             </p>
                             <div class="project-tags">
                                 <span class="pill mono">Laravel</span>
@@ -1137,8 +1715,8 @@
                                 <span class="pill mono">MySQL</span>
                             </div>
                             <div class="project-footer">
-                                <button type="button" class="text-link open-detail" data-project="inventory">
-                                    Detail arsitektur
+                                <button type="button" class="text-link">
+                                    Lihat detail pop-up
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M5 12h14M12 5l7 7-7 7"></path>
                                     </svg>
@@ -1149,7 +1727,7 @@
                     </article>
 
                     <!-- Project 3: Python Automation & Data Pipeline -->
-                    <article class="project-card" data-tags="python">
+                    <article class="project-card reveal" data-project="python-pipeline" data-tags="python">
                         <div class="project-thumb" aria-hidden="true">
                             <svg viewBox="0 0 400 250" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
                                 <rect width="400" height="250" fill="#10141a"/>
@@ -1170,7 +1748,7 @@
                             <div class="project-meta mono">Automation &amp; Data Processing</div>
                             <h3 class="project-title">Otomasi Ekstraksi &amp; Sinkronisasi Data</h3>
                             <p class="project-summary">
-                                Layanan Python terjadwal untuk mengambil data dari beberapa sumber web, membersihkan duplikasi dengan Pandas, lalu menyimpan ke PostgreSQL dan ekspor laporan.
+                                Layanan Python terjadwal untuk mengambil data web, membersihkan duplikasi dengan Pandas, dan sinkronisasi ke PostgreSQL serta ekspor laporan.
                             </p>
                             <div class="project-tags">
                                 <span class="pill mono">Python</span>
@@ -1179,8 +1757,8 @@
                                 <span class="pill mono">PostgreSQL</span>
                             </div>
                             <div class="project-footer">
-                                <button type="button" class="text-link open-detail" data-project="python-pipeline">
-                                    Detail arsitektur
+                                <button type="button" class="text-link">
+                                    Lihat detail pop-up
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M5 12h14M12 5l7 7-7 7"></path>
                                     </svg>
@@ -1193,221 +1771,166 @@
             </div>
         </section>
 
-        <!-- Tech Stack -->
-        <section id="stack">
+        <!-- Section 4: Interactive Flip Cards (Kapabilitas & Deliverables) -->
+        <section id="capabilities" class="section-alt">
             <div class="container">
-                <div class="section-head">
-                    <div>
-                        <span class="section-kicker mono">02 / Kapabilitas Teknis</span>
-                        <h2 class="section-title">Teknologi yang Saya Gunakan Sehari-hari</h2>
-                        <p class="section-desc">Setiap stack digunakan sesuai perannya — mulai dari backend bisnis yang solid, UI interaktif, hingga script otomasi.</p>
+                <div class="section-header-center reveal">
+                    <div class="kicker-row">
+                        <span class="kicker-line"></span>
+                        <span class="kicker-label mono">03 / Kapabilitas</span>
+                        <span class="kicker-line"></span>
                     </div>
+                    <h2 class="section-title-lg">Apa yang Bisa Saya Kerjakan</h2>
+                    <p class="section-subtitle">
+                        Arahkan kursor atau ketuk kartu untuk melihat cakupan teknis dan output di setiap bidang.
+                    </p>
                 </div>
 
-                <div class="stack-grid">
-                    <div class="stack-card">
-                        <div class="stack-card-head">
-                            <h3>PHP &amp; Laravel</h3>
-                            <span class="stack-role mono">Backend Utama</span>
-                        </div>
-                        <p>
-                            Membangun aplikasi monolith maupun REST API terstruktur menggunakan pola MVC, Eloquent ORM, Queue/Job, Policy authorization, serta validasi input yang ketat.
-                        </p>
-                        <div class="stack-items">
-                            <span class="pill mono">PHP 8.x</span>
-                            <span class="pill mono">Laravel</span>
-                            <span class="pill mono">Eloquent ORM</span>
-                            <span class="pill mono">Sanctum / JWT</span>
-                            <span class="pill mono">Blade</span>
-                        </div>
-                    </div>
-
-                    <div class="stack-card">
-                        <div class="stack-card-head">
-                            <h3>React</h3>
-                            <span class="stack-role mono">Frontend UI</span>
-                        </div>
-                        <p>
-                            Mengembangkan antarmuka SPA yang responsif dengan komponen modular, manajemen state, integrasi REST API asinkron, dan form handling yang nyaman digunakan.
-                        </p>
-                        <div class="stack-items">
-                            <span class="pill mono">React</span>
-                            <span class="pill mono">Hooks &amp; Context</span>
-                            <span class="pill mono">React Router</span>
-                            <span class="pill mono">JavaScript (ES6+)</span>
-                            <span class="pill mono">Tailwind CSS</span>
-                        </div>
-                    </div>
-
-                    <div class="stack-card">
-                        <div class="stack-card-head">
-                            <h3>Python</h3>
-                            <span class="stack-role mono">Automation &amp; API</span>
-                        </div>
-                        <p>
-                            Membuat script otomasi proses berulang, web scraping, pengolahan serta pembersihan data tabular, hingga layanan API ringan menggunakan FastAPI atau Flask.
-                        </p>
-                        <div class="stack-items">
-                            <span class="pill mono">Python 3</span>
-                            <span class="pill mono">FastAPI / Flask</span>
-                            <span class="pill mono">Pandas</span>
-                            <span class="pill mono">BeautifulSoup</span>
-                            <span class="pill mono">CLI Scripts</span>
-                        </div>
-                    </div>
-
-                    <div class="stack-card">
-                        <div class="stack-card-head">
-                            <h3>Database &amp; Engineering Workflow</h3>
-                            <span class="stack-role mono">Data &amp; Infra</span>
-                        </div>
-                        <p>
-                            Merancang skema relasional yang bersih, migration versi, indexing untuk query yang cepat, serta alur kerja kolaboratif berbasis Git dan environment terpisah.
-                        </p>
-                        <div class="stack-items">
-                            <span class="pill mono">MySQL</span>
-                            <span class="pill mono">PostgreSQL</span>
-                            <span class="pill mono">Git / GitHub</span>
-                            <span class="pill mono">Postman</span>
-                            <span class="pill mono">Linux CLI</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="tooling-bar">
-                    <span class="tooling-label">Standar kerja yang saya terapkan:</span>
-                    <div class="stack-items">
-                        <span class="pill mono">RESTful Contract</span>
-                        <span class="pill mono">SQL Indexing</span>
-                        <span class="pill mono">CSRF / XSS / SQLi Prevention</span>
-                        <span class="pill mono">Clean Git History</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- About & Workflow -->
-        <section id="about">
-            <div class="container">
-                <div class="section-head">
-                    <div>
-                        <span class="section-kicker mono">03 / Tentang &amp; Cara Kerja</span>
-                        <h2 class="section-title">Pendekatan dalam Membangun Sistem</h2>
-                    </div>
-                </div>
-
-                <div class="about-grid">
-                    <div class="about-prose">
-                        <p>
-                            Saya adalah web developer yang terbiasa bekerja lintas backend dan frontend. Kekuatan utama saya ada pada ekosistem <strong>PHP/Laravel</strong> dan <strong>Python</strong> di sisi server serta data, dipadukan dengan <strong>React</strong> untuk membangun antarmuka yang cepat dan terukur.
-                        </p>
-                        <p>
-                            Saat mengerjakan proyek, saya memulai dari pemahaman alur bisnis dan pemodelan data terlebih dahulu sebelum menulis UI. Skema database yang tepat membuat fitur di masa depan jauh lebih mudah dikembangkan tanpa harus merombak ulang fondasi.
-                        </p>
-                        <p>
-                            Saya terbiasa mengerjakan aplikasi dari nol hingga siap produksi: mulai dari perancangan ERD, pembuatan endpoint API, integrasi frontend React, hingga penulisan script Python bila dibutuhkan untuk otomasi maupun pengolahan data.
-                        </p>
-                    </div>
-
-                    <div class="workflow-list" aria-label="Tahapan kerja pengembangan">
-                        <div class="workflow-item">
-                            <div class="workflow-title">
-                                <span class="workflow-num mono">01</span>
-                                <span>Pemodelan Data &amp; Kontrak API</span>
+                <div class="flip-grid">
+                    <!-- Flip Card 1: PHP & Laravel -->
+                    <div class="flip-card reveal" tabindex="0" role="button" aria-label="Balik kartu PHP dan Laravel">
+                        <div class="flip-card-inner">
+                            <div class="flip-face flip-front">
+                                <div class="flip-top">
+                                    <div class="flip-icon mono">PHP</div>
+                                    <span class="flip-tag mono">Backend</span>
+                                </div>
+                                <h3>Aplikasi &amp; API Laravel</h3>
+                                <p>
+                                    Pengembangan sistem informasi, portal admin, hingga RESTful API terstruktur dengan PHP 8 dan Laravel.
+                                </p>
+                                <span class="flip-hint mono">Hover / klik untuk rincian &rarr;</span>
                             </div>
-                            <p>Menyusun struktur tabel, relasi, dan skema endpoint lebih dulu agar backend dan frontend berjalan selaras.</p>
-                        </div>
-                        <div class="workflow-item">
-                            <div class="workflow-title">
-                                <span class="workflow-num mono">02</span>
-                                <span>Implementasi Terstruktur &amp; Aman</span>
+                            <div class="flip-face flip-back">
+                                <h3>Deliverables Backend</h3>
+                                <ul>
+                                    <li>Perancangan ERD &amp; migrasi database MySQL/PostgreSQL</li>
+                                    <li>Otentikasi aman (Laravel Sanctum / JWT / Role &amp; Policy)</li>
+                                    <li>Validasi request, Queue/Job, dan optimasi query Eloquent</li>
+                                    <li>Dokumentasi endpoint siap integrasi frontend/mobile</li>
+                                </ul>
+                                <span class="flip-hint mono">&larr; Tutup rincian</span>
                             </div>
-                            <p>Validasi input berlapis, otentikasi yang jelas, serta pemisahan logika bisnis agar kode mudah dirawat tim.</p>
                         </div>
-                        <div class="workflow-item">
-                            <div class="workflow-title">
-                                <span class="workflow-num mono">03</span>
-                                <span>UI Responsif &amp; Uji Alur Pengguna</span>
+                    </div>
+
+                    <!-- Flip Card 2: React Frontend -->
+                    <div class="flip-card reveal" tabindex="0" role="button" aria-label="Balik kartu React Frontend">
+                        <div class="flip-card-inner">
+                            <div class="flip-face flip-front">
+                                <div class="flip-top">
+                                    <div class="flip-icon mono">JSX</div>
+                                    <span class="flip-tag mono">Frontend</span>
+                                </div>
+                                <h3>Antarmuka Web React</h3>
+                                <p>
+                                    Membangun dashboard interaktif, landing page cepat, dan aplikasi SPA yang terhubung langsung ke REST API.
+                                </p>
+                                <span class="flip-hint mono">Hover / klik untuk rincian &rarr;</span>
                             </div>
-                            <p>Memastikan setiap form, state loading, error handling, dan tampilan mobile bekerja mulus sebelum rilis.</p>
+                            <div class="flip-face flip-back">
+                                <h3>Deliverables Frontend</h3>
+                                <ul>
+                                    <li>Komponen modular, reusable, dan mudah dirawat</li>
+                                    <li>Manajemen state, form handling, dan error feedback jelas</li>
+                                    <li>Integrasi asinkron ke API Laravel atau Python</li>
+                                    <li>Layout responsif &amp; rapi di desktop maupun mobile</li>
+                                </ul>
+                                <span class="flip-hint mono">&larr; Tutup rincian</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Flip Card 3: Python Automation -->
+                    <div class="flip-card reveal" tabindex="0" role="button" aria-label="Balik kartu Python dan Otomasi">
+                        <div class="flip-card-inner">
+                            <div class="flip-face flip-front">
+                                <div class="flip-top">
+                                    <div class="flip-icon mono">PY</div>
+                                    <span class="flip-tag mono">Automation</span>
+                                </div>
+                                <h3>Script &amp; Service Python</h3>
+                                <p>
+                                    Otomasi tugas operasional berulang, pengolahan file data, web scraping, hingga API ringan berbasis Python.
+                                </p>
+                                <span class="flip-hint mono">Hover / klik untuk rincian &rarr;</span>
+                            </div>
+                            <div class="flip-face flip-back">
+                                <h3>Deliverables Python</h3>
+                                <ul>
+                                    <li>Scraping terstruktur dengan BeautifulSoup / Selenium</li>
+                                    <li>Pembersihan &amp; agregasi data Excel/CSV memakai Pandas</li>
+                                    <li>Microservice &amp; webhook ringan dengan FastAPI / Flask</li>
+                                    <li>CLI script terjadwal dengan logging yang jelas</li>
+                                </ul>
+                                <span class="flip-hint mono">&larr; Tutup rincian</span>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Contact -->
+        <!-- Section 5: Contact Banner -->
         <section id="contact">
             <div class="container">
-                <div class="section-head">
-                    <div>
-                        <span class="section-kicker mono">04 / Kontak</span>
-                        <h2 class="section-title">Mari Diskusikan Proyek Anda</h2>
-                        <p class="section-desc">Butuh developer untuk membangun aplikasi Laravel, frontend React, atau script otomasi Python? Silakan hubungi saya langsung.</p>
-                    </div>
-                </div>
+                <div class="contact-banner reveal">
+                    <div class="contact-grid">
+                        <div>
+                            <span class="kicker-label mono" style="display:block; margin-bottom:10px;">04 / Kontak</span>
+                            <h2>Siap Berkolaborasi untuk Proyek Anda?</h2>
+                            <p class="contact-lead">
+                                Butuh bantuan membangun sistem dengan Laravel, antarmuka React, atau otomasi Python? Hubungi saya langsung melalui email atau form di samping.
+                            </p>
 
-                <div class="contact-grid">
-                    <div>
-                        <p style="color: var(--text-secondary); font-size: 0.95rem;">
-                            Saya terbuka untuk kerja sama proyek freelance, pengembangan fitur baru, perbaikan sistem lama, maupun diskusi peluang kerja full-time.
-                        </p>
-
-                        <div class="contact-methods">
-                            <div class="contact-box">
-                                <div>
-                                    <span class="contact-box-label mono">Email</span>
-                                    <span class="contact-box-value" id="email-text">jaffray.dev@example.com</span>
+                            <div class="contact-methods">
+                                <div class="contact-box">
+                                    <div>
+                                        <span class="contact-box-label mono">Email</span>
+                                        <span class="contact-box-value" id="email-text">jaffray.dev@example.com</span>
+                                    </div>
+                                    <button type="button" class="copy-btn mono" id="copy-email">Salin</button>
                                 </div>
-                                <button type="button" class="copy-btn mono" id="copy-email">Salin</button>
-                            </div>
 
-                            <div class="contact-box">
-                                <div>
-                                    <span class="contact-box-label mono">GitHub</span>
-                                    <span class="contact-box-value">github.com/Dacortez30</span>
+                                <div class="contact-box">
+                                    <div>
+                                        <span class="contact-box-label mono">GitHub</span>
+                                        <span class="contact-box-value">github.com/Dacortez30</span>
+                                    </div>
+                                    <a href="https://github.com/Dacortez30" target="_blank" rel="noopener noreferrer" class="copy-btn mono">Buka</a>
                                 </div>
-                                <a href="https://github.com/Dacortez30" target="_blank" rel="noopener noreferrer" class="copy-btn mono">Buka</a>
-                            </div>
-
-                            <div class="contact-box">
-                                <div>
-                                    <span class="contact-box-label mono">Lokasi</span>
-                                    <span class="contact-box-value">Indonesia (Remote / Onsite)</span>
-                                </div>
-                                <span class="mono" style="font-size: 0.78rem; color: var(--text-muted);">WIB</span>
                             </div>
                         </div>
-                    </div>
 
-                    <form class="contact-form" id="contact-form">
-                        <div class="form-row">
+                        <form class="contact-form" id="contact-form">
+                            <div class="form-row">
+                                <div class="field">
+                                    <label for="name">Nama</label>
+                                    <input id="name" name="name" type="text" placeholder="Nama Anda" required>
+                                </div>
+                                <div class="field">
+                                    <label for="email">Email</label>
+                                    <input id="email" name="email" type="email" placeholder="nama@perusahaan.com" required>
+                                </div>
+                            </div>
+
                             <div class="field">
-                                <label for="name">Nama</label>
-                                <input id="name" name="name" type="text" placeholder="Nama Anda" required>
+                                <label for="subject">Kebutuhan Proyek</label>
+                                <input id="subject" name="subject" type="text" placeholder="Contoh: Pembuatan REST API Laravel / UI React" required>
                             </div>
+
                             <div class="field">
-                                <label for="email">Email</label>
-                                <input id="email" name="email" type="email" placeholder="nama@perusahaan.com" required>
+                                <label for="message">Detail Singkat</label>
+                                <textarea id="message" name="message" rows="4" placeholder="Ceritakan konteks singkat, target waktu, atau stack yang dibutuhkan..." required></textarea>
                             </div>
-                        </div>
 
-                        <div class="field">
-                            <label for="subject">Kebutuhan Proyek</label>
-                            <input id="subject" name="subject" type="text" placeholder="Contoh: Pembuatan REST API Laravel / Dashboard React" required>
-                        </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Kirim Pesan</button>
 
-                        <div class="field">
-                            <label for="message">Detail Singkat</label>
-                            <textarea id="message" name="message" rows="4" placeholder="Ceritakan konteks singkat, target waktu, atau stack yang dibutuhkan..." required></textarea>
-                        </div>
-
-                        <button type="submit" class="btn btn-primary" style="width: 100%;">Kirim Pesan</button>
-
-                        <div class="form-feedback" id="form-feedback" role="status" aria-live="polite">
-                            Draf pesan siap dikirim melalui aplikasi email Anda. Terima kasih sudah menghubungi!
-                        </div>
-                    </form>
+                            <div class="form-feedback" id="form-feedback" role="status" aria-live="polite">
+                                Draf pesan siap dikirim melalui aplikasi email Anda. Terima kasih sudah menghubungi!
+                            </div>
+                        </form>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1415,13 +1938,39 @@
 
     <!-- Footer -->
     <footer class="site-footer">
-        <div class="container footer-inner">
-            <span class="mono">&copy; 2026 Jaffray — PHP, Laravel, React &amp; Python</span>
-            <a href="#home" class="muted-link mono">Kembali ke atas &uarr;</a>
+        <div class="container">
+            <div class="footer-top">
+                <div>
+                    <a href="#home" class="brand">
+                        <span class="brand-mark mono">J</span>
+                        <span>Jaffray</span>
+                    </a>
+                    <p class="footer-brand-desc">Full-Stack Web Developer · PHP, Laravel, React &amp; Python</p>
+                </div>
+
+                <div class="footer-socials">
+                    <a href="https://github.com/Dacortez30" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub Jaffray">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"></path>
+                        </svg>
+                    </a>
+                    <a href="#contact" class="icon-btn" aria-label="Kontak Email">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span class="mono">&copy; 2026 Jaffray. All rights reserved.</span>
+                <a href="#home" class="muted-link mono">Kembali ke atas &uarr;</a>
+            </div>
         </div>
     </footer>
 
-    <!-- Project Architecture Modal -->
+    <!-- Project Pop-up Modal -->
     <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div class="modal-dialog">
             <div class="modal-header">
@@ -1436,6 +1985,7 @@
                 </button>
             </div>
             <div class="modal-body">
+                <div class="modal-preview" id="modal-preview"></div>
                 <p id="modal-summary" style="color: var(--text-secondary); font-size: 0.94rem;"></p>
 
                 <h4>Arsitektur &amp; Fitur Utama</h4>
@@ -1444,7 +1994,22 @@
                 <h4>Stack Teknologi</h4>
                 <div id="modal-tags" class="project-tags" style="margin-bottom: 18px;"></div>
 
-                <div id="modal-link-wrap"></div>
+                <div id="modal-link-wrap" class="modal-actions"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="modal-nav-btn" id="modal-prev">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 12H5M12 19l-7-7 7-7"></path>
+                    </svg>
+                    Sebelumnya
+                </button>
+                <span class="modal-counter mono" id="modal-counter">1 / 3</span>
+                <button type="button" class="modal-nav-btn" id="modal-next">
+                    Berikutnya
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M12 5l7 7-7 7"></path>
+                    </svg>
+                </button>
             </div>
         </div>
     </div>
@@ -1475,7 +2040,7 @@
                 applyTheme(next);
             });
 
-            // Mobile nav
+            // Mobile navigation
             const menuToggle = document.getElementById('menu-toggle');
             const mobileNav = document.getElementById('mobile-nav');
             menuToggle.addEventListener('click', () => {
@@ -1490,7 +2055,57 @@
                 });
             });
 
-            // Project stack filter
+            // Scroll spy for active nav underline
+            const navLinks = document.querySelectorAll('.nav-link[data-nav]');
+            const sections = Array.from(document.querySelectorAll('main > section[id]'));
+
+            function updateActiveNav() {
+                const scrollPos = window.scrollY + 130;
+                let currentId = 'home';
+                sections.forEach(sec => {
+                    if (scrollPos >= sec.offsetTop) {
+                        currentId = sec.id;
+                    }
+                });
+                navLinks.forEach(link => {
+                    const target = link.getAttribute('href').slice(1);
+                    link.classList.toggle('active', target === currentId);
+                });
+            }
+
+            window.addEventListener('scroll', updateActiveNav, { passive: true });
+            updateActiveNav();
+
+            // Subtle scroll reveal (one-time IntersectionObserver)
+            const revealEls = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+                revealEls.forEach(el => observer.observe(el));
+            } else {
+                revealEls.forEach(el => el.classList.add('visible'));
+            }
+
+            // Flip cards tap/keyboard toggle support (mobile & a11y)
+            document.querySelectorAll('.flip-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    card.classList.toggle('flipped');
+                });
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        card.classList.toggle('flipped');
+                    }
+                });
+            });
+
+            // Project filter tabs
             const filterBtns = document.querySelectorAll('.filter-btn');
             const projectCards = document.querySelectorAll('.project-card');
 
@@ -1508,7 +2123,7 @@
                 });
             });
 
-            // Project detail modal data
+            // Project pop-up modal data
             const projectDetails = {
                 laporinaja: {
                     meta: 'Web Application · Public Service',
@@ -1520,7 +2135,8 @@
                         'Pemisahan antarmuka frontend dan backend API untuk kemudahan pemeliharaan dan deployment.'
                     ],
                     tags: ['React', 'Laravel', 'PHP', 'REST API', 'MySQL'],
-                    url: 'https://laporin-aja-id.vercel.app/'
+                    url: 'https://laporin-aja-id.vercel.app/',
+                    repoUrl: 'https://github.com/Dacortez30'
                 },
                 inventory: {
                     meta: 'Studi Kasus · Backend API & SPA Dashboard',
@@ -1532,7 +2148,8 @@
                         'Dashboard React dengan filter data, paginasi server-side, dan validasi form real-time.'
                     ],
                     tags: ['Laravel', 'PHP 8', 'React', 'MySQL', 'Sanctum'],
-                    url: ''
+                    url: '',
+                    repoUrl: 'https://github.com/Dacortez30'
                 },
                 'python-pipeline': {
                     meta: 'Studi Kasus · Automation & Data Processing',
@@ -1544,53 +2161,112 @@
                         'Sinkronisasi upsert ke PostgreSQL serta ekspor laporan ke Excel/CSV dan endpoint FastAPI.'
                     ],
                     tags: ['Python 3', 'FastAPI', 'Pandas', 'BeautifulSoup', 'PostgreSQL'],
-                    url: ''
+                    url: '',
+                    repoUrl: 'https://github.com/Dacortez30'
                 }
             };
 
             const modal = document.getElementById('project-modal');
+            const modalBody = modal.querySelector('.modal-body');
             const modalMeta = document.getElementById('modal-meta');
             const modalTitle = document.getElementById('modal-title');
+            const modalPreview = document.getElementById('modal-preview');
             const modalSummary = document.getElementById('modal-summary');
             const modalPoints = document.getElementById('modal-points');
             const modalTags = document.getElementById('modal-tags');
             const modalLinkWrap = document.getElementById('modal-link-wrap');
             const modalClose = document.getElementById('modal-close');
+            const modalPrev = document.getElementById('modal-prev');
+            const modalNext = document.getElementById('modal-next');
+            const modalCounter = document.getElementById('modal-counter');
+
+            let currentProjectKey = null;
+
+            function getVisibleProjectKeys() {
+                return Array.from(projectCards)
+                    .filter(card => !card.classList.contains('hidden-card'))
+                    .map(card => card.dataset.project)
+                    .filter(Boolean);
+            }
+
+            function renderPreviewFromCard(key) {
+                modalPreview.innerHTML = '';
+                const card = document.querySelector(`.project-card[data-project="${key}"]`);
+                const thumbVisual = card ? card.querySelector('.project-thumb img, .project-thumb svg') : null;
+                if (thumbVisual) {
+                    modalPreview.appendChild(thumbVisual.cloneNode(true));
+                    modalPreview.style.display = 'block';
+                } else {
+                    modalPreview.style.display = 'none';
+                }
+            }
 
             function openModal(key) {
                 const item = projectDetails[key];
                 if (!item) return;
 
+                currentProjectKey = key;
                 modalMeta.textContent = item.meta;
                 modalTitle.textContent = item.title;
                 modalSummary.textContent = item.summary;
+                renderPreviewFromCard(key);
 
                 modalPoints.innerHTML = item.points.map(p => `<li>${p}</li>`).join('');
                 modalTags.innerHTML = item.tags.map(t => `<span class="pill mono">${t}</span>`).join('');
 
-                modalLinkWrap.innerHTML = item.url
-                    ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Kunjungi Live Site</a>`
-                    : '';
+                const links = [];
+                if (item.url) {
+                    links.push(`<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Kunjungi Live Site</a>`);
+                }
+                if (item.repoUrl) {
+                    links.push(`<a href="${item.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Lihat Repository</a>`);
+                }
+                modalLinkWrap.innerHTML = links.join('');
+
+                const visibleKeys = getVisibleProjectKeys();
+                const idx = visibleKeys.indexOf(key);
+                const total = visibleKeys.length;
+                modalCounter.textContent = idx >= 0 ? `${idx + 1} / ${total}` : '1 / 1';
+                modalPrev.disabled = total <= 1;
+                modalNext.disabled = total <= 1;
 
                 modal.classList.add('open');
+                modalBody.scrollTop = 0;
                 document.body.style.overflow = 'hidden';
+            }
+
+            function stepModal(direction) {
+                const visibleKeys = getVisibleProjectKeys();
+                if (visibleKeys.length <= 1) return;
+                const currentIdx = visibleKeys.indexOf(currentProjectKey);
+                const nextIdx = (currentIdx + direction + visibleKeys.length) % visibleKeys.length;
+                openModal(visibleKeys[nextIdx]);
             }
 
             function closeModal() {
                 modal.classList.remove('open');
                 document.body.style.overflow = '';
+                currentProjectKey = null;
             }
 
-            document.querySelectorAll('.open-detail').forEach(btn => {
-                btn.addEventListener('click', () => openModal(btn.dataset.project));
+            projectCards.forEach(card => {
+                card.addEventListener('click', (e) => {
+                    if (e.target.closest('a')) return;
+                    openModal(card.dataset.project);
+                });
             });
 
+            modalPrev.addEventListener('click', () => stepModal(-1));
+            modalNext.addEventListener('click', () => stepModal(1));
             modalClose.addEventListener('click', closeModal);
             modal.addEventListener('click', (e) => {
                 if (e.target === modal) closeModal();
             });
             document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+                if (!modal.classList.contains('open')) return;
+                if (e.key === 'Escape') closeModal();
+                if (e.key === 'ArrowLeft') stepModal(-1);
+                if (e.key === 'ArrowRight') stepModal(1);
             });
 
             // Copy email
@@ -1606,7 +2282,7 @@
                 }
             });
 
-            // Contact form -> mailto draft + inline confirmation
+            // Contact form -> mailto draft
             const contactForm = document.getElementById('contact-form');
             const feedback = document.getElementById('form-feedback');
 
