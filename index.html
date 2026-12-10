@@ -1,621 +1,1630 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="Web Developer - Spesialis Laravel & Python">
-    <meta name="author" content="Jaffray - Web Developer">
-    <title>Jaffray | Web Developer</title>
-    
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Custom konfigurasi Tailwind -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#6366f1',
-                        secondary: '#10b981',
-                        dark: '#0f172a',
-                    },
-                    fontFamily: {
-                        'sans': ['Inter', 'system-ui', 'sans-serif'],
-                    },
-                    animation: {
-                        'fade-in': 'fadeIn 0.8s ease-out',
-                        'slide-up': 'slideUp 0.6s ease-out',
-                    },
-                    keyframes: {
-                        fadeIn: {
-                            '0%': { opacity: '0' },
-                            '100%': { opacity: '1' },
-                        },
-                        slideUp: {
-                            '0%': { transform: 'translateY(30px)', opacity: '0' },
-                            '100%': { transform: 'translateY(0)', opacity: '1' },
-                        },
-                    },
-                }
-            }
-        }
-    </script>
-    
-    <!-- Google Fonts Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portofolio Jaffray — Full-Stack Web Developer dengan keahlian PHP, Laravel, React, dan Python.">
+    <meta name="author" content="Jaffray">
+    <title>Jaffray — Web Developer (PHP, Laravel, React, Python)</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
-        * {
+        :root {
+            --bg: #0b0d10;
+            --bg-subtle: #111419;
+            --surface: #14181f;
+            --surface-hover: #191e27;
+            --border: #232934;
+            --border-strong: #323a48;
+            --text: #f1f3f5;
+            --text-secondary: #a1a8b3;
+            --text-muted: #6e7683;
+            --accent: #10b981;
+            --accent-soft: rgba(16, 185, 129, 0.12);
+            --accent-text: #34d399;
+            --btn-primary-bg: #f1f3f5;
+            --btn-primary-text: #0b0d10;
+            --btn-primary-hover: #ffffff;
+            --nav-bg: rgba(11, 13, 16, 0.85);
+            --code-bg: #0e1116;
+            --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.55);
+        }
+
+        [data-theme="light"] {
+            --bg: #f7f7f5;
+            --bg-subtle: #efefec;
+            --surface: #ffffff;
+            --surface-hover: #fafafa;
+            --border: #e2e3df;
+            --border-strong: #c8cac4;
+            --text: #141619;
+            --text-secondary: #4a5058;
+            --text-muted: #767d87;
+            --accent: #059669;
+            --accent-soft: rgba(5, 150, 105, 0.1);
+            --accent-text: #047857;
+            --btn-primary-bg: #141619;
+            --btn-primary-text: #ffffff;
+            --btn-primary-hover: #272b30;
+            --nav-bg: rgba(247, 247, 245, 0.88);
+            --code-bg: #f3f4f2;
+            --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.14);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
         }
-        
+
         html {
             scroll-behavior: smooth;
+            scroll-padding-top: 84px;
         }
-        
+
         body {
-            font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.2s ease, color 0.2s ease;
         }
-        
-        ::-webkit-scrollbar {
-            width: 10px;
+
+        a {
+            color: inherit;
+            text-decoration: none;
         }
-        
-        ::-webkit-scrollbar-track {
-            background: #1e293b;
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
         }
-        
-        ::-webkit-scrollbar-thumb {
-            background: #6366f1;
+
+        .mono {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header / Navbar */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: -0.02em;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: inline-block;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: color 0.15s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus-visible {
+            color: var(--text);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-secondary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .icon-btn:hover {
+            border-color: var(--border-strong);
+            color: var(--text);
+        }
+
+        .menu-toggle {
+            display: none;
+        }
+
+        .mobile-nav {
+            display: none;
+            border-top: 1px solid var(--border);
+            padding: 12px 24px 18px;
+            background: var(--bg);
+        }
+
+        .mobile-nav.open {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .mobile-nav a {
+            padding: 8px 0;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 84px 0 72px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 0.85fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .availability {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .availability-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.15rem, 4.2vw, 3.2rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.14;
+            margin-bottom: 18px;
+        }
+
+        .hero-lead {
+            font-size: 1.06rem;
+            color: var(--text-secondary);
+            max-width: 56ch;
+            margin-bottom: 28px;
+        }
+
+        .hero-cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 20px;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            border: 1px solid transparent;
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn-primary {
+            background: var(--btn-primary-bg);
+            color: var(--btn-primary-text);
+        }
+
+        .btn-primary:hover {
+            background: var(--btn-primary-hover);
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            border-color: var(--border);
+            color: var(--text);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--border-strong);
+            background: var(--surface-hover);
+        }
+
+        .social-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            transition: color 0.15s ease;
+        }
+
+        .social-link:hover {
+            color: var(--text);
+        }
+
+        /* Spec Sheet Card in Hero */
+        .spec-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .spec-header {
+            padding: 12px 18px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-subtle);
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .spec-body {
+            padding: 6px 18px;
+        }
+
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 16px;
+            padding: 13px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.88rem;
+        }
+
+        .spec-row:last-child {
+            border-bottom: none;
+        }
+
+        .spec-key {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .spec-val {
+            text-align: right;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .stack-pills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 6px;
+        }
+
+        .pill {
+            font-size: 0.76rem;
+            padding: 3px 9px;
+            border-radius: 6px;
+            background: var(--code-bg);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        /* Sections */
+        section {
+            padding: 76px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-head {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 16px;
+            margin-bottom: 36px;
+        }
+
+        .section-kicker {
+            font-size: 0.78rem;
+            color: var(--accent-text);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: clamp(1.55rem, 2.8vw, 2rem);
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            line-height: 1.2;
+        }
+
+        .section-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            max-width: 52ch;
+            margin-top: 8px;
+        }
+
+        /* Filter Tabs */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            padding: 7px 14px;
+            border-radius: 7px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 0.84rem;
+            font-weight: 500;
+            transition: all 0.15s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--border-strong);
+            color: var(--text);
+        }
+
+        .filter-btn.active {
+            background: var(--btn-primary-bg);
+            color: var(--btn-primary-text);
+            border-color: var(--btn-primary-bg);
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .project-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .project-card:hover {
+            border-color: var(--border-strong);
+            transform: translateY(-2px);
+        }
+
+        .project-card.hidden-card {
+            display: none;
+        }
+
+        .project-thumb {
+            aspect-ratio: 16 / 10;
+            background: var(--code-bg);
+            border-bottom: 1px solid var(--border);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+        }
+
+        .project-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 0.72rem;
+            padding: 3px 8px;
+            border-radius: 5px;
+            background: rgba(11, 13, 16, 0.82);
+            color: #f1f3f5;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .project-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .project-meta {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .project-title {
+            font-size: 1.08rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            margin-bottom: 8px;
+        }
+
+        .project-summary {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            flex: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+
+        .project-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+            gap: 12px;
+        }
+
+        .text-link {
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--text);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        .text-link:hover {
+            color: var(--accent-text);
+        }
+
+        .muted-link {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .muted-link:hover {
+            color: var(--text);
+        }
+
+        /* Tech Stack Matrix (No fake % bars) */
+        .stack-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .stack-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .stack-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .stack-card h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .stack-role {
+            font-size: 0.76rem;
+            color: var(--accent-text);
+            background: var(--accent-soft);
+            padding: 3px 8px;
             border-radius: 5px;
         }
-        
-        .glass {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+
+        .stack-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
         }
-        
-        .glass-card {
-            background: rgba(30, 41, 59, 0.5);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(99, 102, 241, 0.2);
-            transition: all 0.3s ease;
+
+        .stack-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
         }
-        
-        .glass-card:hover {
-            border-color: rgba(99, 102, 241, 0.5);
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+
+        .tooling-bar {
+            margin-top: 20px;
+            padding: 18px 22px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
         }
-        
-        /* Gradient text */
-        .gradient-text {
-            background: linear-gradient(135deg, #ffffff 0%, #a855f7 50%, #6366f1 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+
+        .tooling-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        /* About & Principles */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .about-prose p {
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            font-size: 0.96rem;
+        }
+
+        .about-prose p:last-child {
+            margin-bottom: 0;
+        }
+
+        .workflow-list {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--surface);
+            overflow: hidden;
+        }
+
+        .workflow-item {
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .workflow-item:last-child {
+            border-bottom: none;
+        }
+
+        .workflow-title {
+            font-size: 0.94rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .workflow-num {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .workflow-item p {
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 36px;
+            align-items: start;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .contact-box {
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--surface);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .contact-box-label {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        .contact-box-value {
+            font-size: 0.92rem;
+            font-weight: 500;
+        }
+
+        .copy-btn {
+            font-size: 0.78rem;
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+        }
+
+        .copy-btn:hover {
+            color: var(--text);
+            border-color: var(--border-strong);
+        }
+
+        .contact-form {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .field {
+            margin-bottom: 14px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.84rem;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: var(--text-secondary);
+        }
+
+        .field input,
+        .field textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.92rem;
+            transition: border-color 0.15s ease;
+        }
+
+        .field input:focus,
+        .field textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-feedback {
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.86rem;
+            background: var(--accent-soft);
+            color: var(--accent-text);
+            display: none;
+        }
+
+        .form-feedback.show {
+            display: block;
+        }
+
+        /* Footer */
+        .site-footer {
+            border-top: 1px solid var(--border);
+            padding: 28px 0;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        /* Project Detail Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(0, 0, 0, 0.65);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-dialog {
+            width: 100%;
+            max-width: 620px;
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            border-radius: 14px;
+            box-shadow: var(--shadow-modal);
+            overflow: hidden;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            padding: 18px 22px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .modal-body {
+            padding: 22px;
+            overflow-y: auto;
+        }
+
+        .modal-body h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            margin: 18px 0 8px;
+        }
+
+        .modal-body ul {
+            padding-left: 18px;
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+        }
+
+        .modal-body li {
+            margin-bottom: 6px;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero-grid,
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 680px) {
+            .nav-links {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: inline-flex;
+            }
+
+            .hero {
+                padding: 56px 0 52px;
+            }
+
+            section {
+                padding: 56px 0;
+            }
+
+            .projects-grid,
+            .stack-grid,
+            .form-row {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
-<body class="text-white">
-    
-    <!-- Navbar -->
-    <nav class="fixed top-0 left-0 w-full z-50 py-4 px-6 md:px-12 transition-all duration-300" id="navbar" style="background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.05);">
-        <div class="max-w-6xl mx-auto flex justify-between items-center">
-            <div class="text-2xl font-bold">
-                Portofolio<span class="text-primary"></span>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container nav-inner">
+            <a href="#home" class="brand">
+                <span class="brand-dot" aria-hidden="true"></span>
+                <span class="mono">jaffray.dev</span>
+            </a>
+
+            <nav class="nav-links" aria-label="Navigasi utama">
+                <a href="#projects">Proyek</a>
+                <a href="#stack">Tech Stack</a>
+                <a href="#about">Tentang</a>
+                <a href="#contact">Kontak</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="icon-btn" id="theme-toggle" aria-label="Ganti tema terang atau gelap" title="Ganti tema">
+                    <svg id="theme-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg id="theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                    </svg>
+                </button>
+
+                <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Buka menu navigasi" aria-expanded="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M4 7h16M4 12h16M4 17h16"></path>
+                    </svg>
+                </button>
             </div>
-            
-            <div class="hidden md:flex space-x-8">
-                <a href="#home" class="hover:text-primary transition-colors duration-300 text-gray-300 hover:text-white">Home</a>
-                <a href="#about" class="hover:text-primary transition-colors duration-300 text-gray-300 hover:text-white">About</a>
-                <a href="#skills" class="hover:text-primary transition-colors duration-300 text-gray-300 hover:text-white">Skills</a>
-                <a href="#projects" class="hover:text-primary transition-colors duration-300 text-gray-300 hover:text-white">Projects</a>
-                <a href="#certificates" class="hover:text-primary transition-colors duration-300 text-gray-300 hover:text-white">Certificates</a>
-            </div>
-            
-            <button class="md:hidden text-2xl text-white" id="menu-btn">
-                <i class="fas fa-bars"></i>
-            </button>
         </div>
-        
-        <div class="md:hidden hidden mt-4 space-y-3 text-center" id="mobile-menu">
-            <a href="#home" class="block py-2 hover:text-primary transition-colors">Home</a>
-            <a href="#about" class="block py-2 hover:text-primary transition-colors">About</a>
-            <a href="#skills" class="block py-2 hover:text-primary transition-colors">Skills</a>
-            <a href="#projects" class="block py-2 hover:text-primary transition-colors">Projects</a>
-            <a href="#certificates" class="block py-2 hover:text-primary transition-colors">Certificates</a>
-        </div>
-    </nav>
-    
-    <!-- Hero Section - Redesign Total -->
-    <section id="home" class="min-h-screen flex items-center justify-center px-6 pt-20">
-        <div class="max-w-6xl mx-auto">
-            <div class="grid md:grid-cols-2 gap-12 items-center">
-                <!-- Left Side - Text Content -->
-                <div class="text-left animate-fade-in">
-                    <div class="inline-block px-4 py-1.5 rounded-full bg-primary/20 border border-primary/30 text-primary text-sm font-medium mb-6">
-                        👋 Hello, I'm
+
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Navigasi mobile">
+            <a href="#projects">Proyek</a>
+            <a href="#stack">Tech Stack</a>
+            <a href="#about">Tentang</a>
+            <a href="#contact">Kontak</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero" id="home">
+            <div class="container hero-grid">
+                <div>
+                    <div class="availability">
+                        <span class="availability-dot" aria-hidden="true"></span>
+                        <span>Terbuka untuk proyek freelance &amp; posisi Full-Stack Developer</span>
                     </div>
-                    
-                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold mb-4">
-                        Jaffray
-                    </h1>
-                    
-                    <div class="text-2xl md:text-3xl text-gray-300 mb-4">
-                        Web Developer
-                    </div>
-                    
-                    <div class="flex flex-wrap gap-2 mb-6">
-                        <span class="px-3 py-1 bg-white/10 rounded-full text-sm">Laravel</span>
-                        <span class="px-3 py-1 bg-white/10 rounded-full text-sm">Python</span>
-                        <span class="px-3 py-1 bg-white/10 rounded-full text-sm">PHP</span>
-                        <span class="px-3 py-1 bg-white/10 rounded-full text-sm">MySQL</span>
-                    </div>
-                    
-                    <p class="text-gray-400 mb-8 leading-relaxed max-w-lg">
-                        Saya membangun aplikasi web modern dengan Laravel dan Python. 
-                        Fokus pada performa, keamanan, dan pengalaman pengguna yang optimal.
+
+                    <h1>Jaffray — Full-Stack Web Developer.</h1>
+
+                    <p class="hero-lead">
+                        Saya merancang dan membangun aplikasi web dari backend hingga antarmuka pengguna menggunakan
+                        <strong>PHP</strong>, <strong>Laravel</strong>, <strong>React</strong>, dan <strong>Python</strong>.
+                        Fokus pada struktur database yang rapi, API yang konsisten, serta UI yang cepat dan mudah dipakai.
                     </p>
-                    
-                    <div class="flex flex-col sm:flex-row gap-4">
-                        <a href="#projects" class="inline-flex items-center justify-center px-6 py-3 bg-primary rounded-lg font-semibold hover:bg-indigo-500 transition-all duration-300">
-                            <i class="fas fa-folder-open mr-2"></i>
+
+                    <div class="hero-cta">
+                        <a href="#projects" class="btn btn-primary">
                             Lihat Proyek
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14M12 5l7 7-7 7"></path>
+                            </svg>
                         </a>
-                        <a href="#contact" class="inline-flex items-center justify-center px-6 py-3 glass rounded-lg font-semibold hover:bg-white/10 transition-all duration-300">
-                            <i class="fas fa-paper-plane mr-2"></i>
-                            Hubungi Saya
-                        </a>
+                        <a href="#contact" class="btn btn-secondary">Hubungi Saya</a>
                     </div>
-                    
-                    <!-- Social Links -->
-                    <div class="flex gap-4 mt-8">
-                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary/30 hover:scale-110 transition-all duration-300">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary/30 hover:scale-110 transition-all duration-300">
-                            <i class="fab fa-linkedin-in"></i>
-                        </a>
-                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary/30 hover:scale-110 transition-all duration-300">
-                            <i class="fab fa-instagram"></i>
-                        </a>
-                    </div>
-                </div>
-                
-                <!-- Right Side - Code Illustration -->
-                <div class="hidden md:block animate-fade-in">
-                    <div class="glass-card rounded-2xl p-6">
-                        <div class="flex items-center gap-2 mb-4">
-                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
-                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
-                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
-                            <span class="text-gray-500 text-sm ml-2">developer.php</span>
-                        </div>
-                        <pre class="text-sm text-gray-300 overflow-x-auto">
-<span class="text-purple-400">&lt;?php</span>
 
-<span class="text-blue-400">namespace</span> <span class="text-yellow-400">App\Http\Controllers</span>;
+                    <div class="social-row">
+                        <a href="https://github.com/Dacortez30" target="_blank" rel="noopener noreferrer" class="social-link">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"></path>
+                            </svg>
+                            GitHub
+                        </a>
+                        <a href="#contact" class="social-link">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                            </svg>
+                            Kirim Email
+                        </a>
+                    </div>
+                </div>
 
-<span class="text-blue-400">class</span> <span class="text-yellow-400">DeveloperController</span> <span class="text-blue-400">extends</span> <span class="text-yellow-400">Controller</span>
-{
-    <span class="text-blue-400">public function</span> <span class="text-yellow-400">about</span>()
-    {
-        <span class="text-blue-400">return</span> [
-            <span class="text-green-400">'name'</span> => <span class="text-orange-400">'Jaffray'</span>,
-            <span class="text-green-400">'role'</span> => <span class="text-orange-400">'Web Developer'</span>,
-            <span class="text-green-400">'skills'</span> => [<span class="text-orange-400">'Laravel'</span>, <span class="text-orange-400">'Python'</span>, <span class="text-orange-400">'PHP'</span>],
-            <span class="text-green-400">'experience'</span> => <span class="text-yellow-400">10</span>+ <span class="text-orange-400">'projects'</span>
-        ];
-    }
-}
-                        </pre>
+                <!-- Developer Spec Sheet -->
+                <aside class="spec-card" aria-label="Ringkasan profil teknis">
+                    <div class="spec-header mono">
+                        <span>ringkasan-teknis.json</span>
+                        <span>ID · UTC+7</span>
+                    </div>
+                    <div class="spec-body">
+                        <div class="spec-row">
+                            <span class="spec-key mono">Peran</span>
+                            <span class="spec-val">Full-Stack Web Developer</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-key mono">Core Stack</span>
+                            <div class="stack-pills">
+                                <span class="pill mono">PHP</span>
+                                <span class="pill mono">Laravel</span>
+                                <span class="pill mono">React</span>
+                                <span class="pill mono">Python</span>
+                            </div>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-key mono">Database</span>
+                            <span class="spec-val">MySQL, PostgreSQL</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-key mono">Fokus</span>
+                            <span class="spec-val">Web App, REST API, Automation</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-key mono">Status</span>
+                            <span class="spec-val" style="color: var(--accent-text);">Siap berkolaborasi</span>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <span class="section-kicker mono">01 / Karya Pilihan</span>
+                        <h2 class="section-title">Proyek yang Pernah Dibangun</h2>
+                        <p class="section-desc">Pilihan aplikasi web, API, dan sistem otomasi yang mencerminkan cara saya menyusun arsitektur dan antarmuka.</p>
+                    </div>
+
+                    <div class="filter-bar" role="tablist" aria-label="Filter proyek berdasarkan teknologi">
+                        <button type="button" class="filter-btn active" data-filter="all">Semua</button>
+                        <button type="button" class="filter-btn" data-filter="laravel">Laravel / PHP</button>
+                        <button type="button" class="filter-btn" data-filter="react">React</button>
+                        <button type="button" class="filter-btn" data-filter="python">Python</button>
+                    </div>
+                </div>
+
+                <div class="projects-grid">
+                    <!-- Project 1: LaporinAja (Real screenshot + link) -->
+                    <article class="project-card" data-tags="laravel react php">
+                        <div class="project-thumb">
+                            <img src="foto/Screenshot 2026-04-22 171547.png" alt="Tampilan beranda platform pengaduan masyarakat LaporinAja" loading="lazy">
+                            <span class="project-badge mono">Live</span>
+                        </div>
+                        <div class="project-body">
+                            <div class="project-meta mono">Web Application · Public Service</div>
+                            <h3 class="project-title">LaporinAja — Platform Pengaduan</h3>
+                            <p class="project-summary">
+                                Platform pengaduan dan aspirasi masyarakat dengan alur pengiriman laporan, pelacakan status penanganan, serta portal admin untuk verifikasi dan tindak lanjut.
+                            </p>
+                            <div class="project-tags">
+                                <span class="pill mono">React</span>
+                                <span class="pill mono">Laravel</span>
+                                <span class="pill mono">PHP</span>
+                                <span class="pill mono">REST API</span>
+                            </div>
+                            <div class="project-footer">
+                                <button type="button" class="text-link open-detail" data-project="laporinaja">
+                                    Detail arsitektur
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M5 12h14M12 5l7 7-7 7"></path>
+                                    </svg>
+                                </button>
+                                <a href="https://laporin-aja-id.vercel.app/" target="_blank" rel="noopener noreferrer" class="muted-link">
+                                    Kunjungi situs
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: Laravel + React Inventory & Order System -->
+                    <article class="project-card" data-tags="laravel react php">
+                        <div class="project-thumb" aria-hidden="true">
+                            <svg viewBox="0 0 400 250" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="400" height="250" fill="#12161d"/>
+                                <rect x="20" y="20" width="360" height="210" rx="8" fill="#171c25" stroke="#28303d"/>
+                                <rect x="20" y="20" width="360" height="28" rx="8" fill="#1c222d"/>
+                                <circle cx="36" cy="34" r="4" fill="#3a4354"/>
+                                <circle cx="50" cy="34" r="4" fill="#3a4354"/>
+                                <circle cx="64" cy="34" r="4" fill="#3a4354"/>
+                                <rect x="34" y="64" width="84" height="150" rx="5" fill="#12161d" stroke="#232a36"/>
+                                <rect x="44" y="78" width="64" height="8" rx="3" fill="#2c3545"/>
+                                <rect x="44" y="96" width="52" height="7" rx="3" fill="#10b981" fill-opacity="0.55"/>
+                                <rect x="44" y="112" width="58" height="7" rx="3" fill="#232a36"/>
+                                <rect x="44" y="128" width="48" height="7" rx="3" fill="#232a36"/>
+                                <rect x="132" y="64" width="110" height="54" rx="5" fill="#12161d" stroke="#232a36"/>
+                                <rect x="144" y="76" width="44" height="7" rx="3" fill="#3a4354"/>
+                                <rect x="144" y="92" width="68" height="12" rx="3" fill="#e5e7eb" fill-opacity="0.8"/>
+                                <rect x="254" y="64" width="112" height="54" rx="5" fill="#12161d" stroke="#232a36"/>
+                                <rect x="266" y="76" width="50" height="7" rx="3" fill="#3a4354"/>
+                                <rect x="266" y="92" width="60" height="12" rx="3" fill="#10b981" fill-opacity="0.8"/>
+                                <rect x="132" y="130" width="234" height="84" rx="5" fill="#12161d" stroke="#232a36"/>
+                                <line x1="144" y1="154" x2="354" y2="154" stroke="#232a36"/>
+                                <line x1="144" y1="176" x2="354" y2="176" stroke="#232a36"/>
+                                <line x1="144" y1="198" x2="354" y2="198" stroke="#232a36"/>
+                                <rect x="144" y="140" width="80" height="7" rx="3" fill="#3a4354"/>
+                                <rect x="144" y="162" width="120" height="6" rx="3" fill="#2c3545"/>
+                                <rect x="144" y="184" width="105" height="6" rx="3" fill="#2c3545"/>
+                                <rect x="312" y="162" width="42" height="7" rx="3" fill="#10b981" fill-opacity="0.65"/>
+                                <rect x="312" y="184" width="42" height="7" rx="3" fill="#3a4354"/>
+                            </svg>
+                            <span class="project-badge mono">Studi Kasus</span>
+                        </div>
+                        <div class="project-body">
+                            <div class="project-meta mono">Backend API &amp; SPA Dashboard</div>
+                            <h3 class="project-title">Sistem Inventaris &amp; Manajemen Order</h3>
+                            <p class="project-summary">
+                                Backend RESTful API berbasis Laravel dengan otentikasi token Sanctum, pencatatan mutasi stok, role-based access control, dan antarmuka React untuk operasional.
+                            </p>
+                            <div class="project-tags">
+                                <span class="pill mono">Laravel</span>
+                                <span class="pill mono">PHP 8</span>
+                                <span class="pill mono">React</span>
+                                <span class="pill mono">MySQL</span>
+                            </div>
+                            <div class="project-footer">
+                                <button type="button" class="text-link open-detail" data-project="inventory">
+                                    Detail arsitektur
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M5 12h14M12 5l7 7-7 7"></path>
+                                    </svg>
+                                </button>
+                                <span class="muted-link mono">API + SPA</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: Python Automation & Data Pipeline -->
+                    <article class="project-card" data-tags="python">
+                        <div class="project-thumb" aria-hidden="true">
+                            <svg viewBox="0 0 400 250" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="400" height="250" fill="#10141a"/>
+                                <rect x="22" y="22" width="356" height="206" rx="8" fill="#151a22" stroke="#28303d"/>
+                                <rect x="22" y="22" width="356" height="28" rx="8" fill="#1b212b"/>
+                                <text x="38" y="40" fill="#6e7683" font-family="monospace" font-size="11">pipeline.py — bash</text>
+                                <text x="38" y="76" fill="#34d399" font-family="monospace" font-size="11">$ python run_sync.py --source=catalog</text>
+                                <text x="38" y="100" fill="#9ca3af" font-family="monospace" font-size="10.5">[18:30:02] Fetching paginated endpoints...</text>
+                                <text x="38" y="120" fill="#9ca3af" font-family="monospace" font-size="10.5">[18:30:05] Validating schema &amp; deduplicating rows</text>
+                                <text x="38" y="140" fill="#9ca3af" font-family="monospace" font-size="10.5">[18:30:07] Upsert to PostgreSQL: 1,420 records</text>
+                                <text x="38" y="160" fill="#34d399" font-family="monospace" font-size="10.5">[18:30:08] Exported report_2026-12.xlsx</text>
+                                <rect x="38" y="182" width="324" height="24" rx="4" fill="#10141a" stroke="#232a36"/>
+                                <rect x="46" y="191" width="210" height="6" rx="3" fill="#10b981" fill-opacity="0.7"/>
+                            </svg>
+                            <span class="project-badge mono">Studi Kasus</span>
+                        </div>
+                        <div class="project-body">
+                            <div class="project-meta mono">Automation &amp; Data Processing</div>
+                            <h3 class="project-title">Otomasi Ekstraksi &amp; Sinkronisasi Data</h3>
+                            <p class="project-summary">
+                                Layanan Python terjadwal untuk mengambil data dari beberapa sumber web, membersihkan duplikasi dengan Pandas, lalu menyimpan ke PostgreSQL dan ekspor laporan.
+                            </p>
+                            <div class="project-tags">
+                                <span class="pill mono">Python</span>
+                                <span class="pill mono">FastAPI</span>
+                                <span class="pill mono">Pandas</span>
+                                <span class="pill mono">PostgreSQL</span>
+                            </div>
+                            <div class="project-footer">
+                                <button type="button" class="text-link open-detail" data-project="python-pipeline">
+                                    Detail arsitektur
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M5 12h14M12 5l7 7-7 7"></path>
+                                    </svg>
+                                </button>
+                                <span class="muted-link mono">CLI + API</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tech Stack -->
+        <section id="stack">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <span class="section-kicker mono">02 / Kapabilitas Teknis</span>
+                        <h2 class="section-title">Teknologi yang Saya Gunakan Sehari-hari</h2>
+                        <p class="section-desc">Setiap stack digunakan sesuai perannya — mulai dari backend bisnis yang solid, UI interaktif, hingga script otomasi.</p>
+                    </div>
+                </div>
+
+                <div class="stack-grid">
+                    <div class="stack-card">
+                        <div class="stack-card-head">
+                            <h3>PHP &amp; Laravel</h3>
+                            <span class="stack-role mono">Backend Utama</span>
+                        </div>
+                        <p>
+                            Membangun aplikasi monolith maupun REST API terstruktur menggunakan pola MVC, Eloquent ORM, Queue/Job, Policy authorization, serta validasi input yang ketat.
+                        </p>
+                        <div class="stack-items">
+                            <span class="pill mono">PHP 8.x</span>
+                            <span class="pill mono">Laravel</span>
+                            <span class="pill mono">Eloquent ORM</span>
+                            <span class="pill mono">Sanctum / JWT</span>
+                            <span class="pill mono">Blade</span>
+                        </div>
+                    </div>
+
+                    <div class="stack-card">
+                        <div class="stack-card-head">
+                            <h3>React</h3>
+                            <span class="stack-role mono">Frontend UI</span>
+                        </div>
+                        <p>
+                            Mengembangkan antarmuka SPA yang responsif dengan komponen modular, manajemen state, integrasi REST API asinkron, dan form handling yang nyaman digunakan.
+                        </p>
+                        <div class="stack-items">
+                            <span class="pill mono">React</span>
+                            <span class="pill mono">Hooks &amp; Context</span>
+                            <span class="pill mono">React Router</span>
+                            <span class="pill mono">JavaScript (ES6+)</span>
+                            <span class="pill mono">Tailwind CSS</span>
+                        </div>
+                    </div>
+
+                    <div class="stack-card">
+                        <div class="stack-card-head">
+                            <h3>Python</h3>
+                            <span class="stack-role mono">Automation &amp; API</span>
+                        </div>
+                        <p>
+                            Membuat script otomasi proses berulang, web scraping, pengolahan serta pembersihan data tabular, hingga layanan API ringan menggunakan FastAPI atau Flask.
+                        </p>
+                        <div class="stack-items">
+                            <span class="pill mono">Python 3</span>
+                            <span class="pill mono">FastAPI / Flask</span>
+                            <span class="pill mono">Pandas</span>
+                            <span class="pill mono">BeautifulSoup</span>
+                            <span class="pill mono">CLI Scripts</span>
+                        </div>
+                    </div>
+
+                    <div class="stack-card">
+                        <div class="stack-card-head">
+                            <h3>Database &amp; Engineering Workflow</h3>
+                            <span class="stack-role mono">Data &amp; Infra</span>
+                        </div>
+                        <p>
+                            Merancang skema relasional yang bersih, migration versi, indexing untuk query yang cepat, serta alur kerja kolaboratif berbasis Git dan environment terpisah.
+                        </p>
+                        <div class="stack-items">
+                            <span class="pill mono">MySQL</span>
+                            <span class="pill mono">PostgreSQL</span>
+                            <span class="pill mono">Git / GitHub</span>
+                            <span class="pill mono">Postman</span>
+                            <span class="pill mono">Linux CLI</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tooling-bar">
+                    <span class="tooling-label">Standar kerja yang saya terapkan:</span>
+                    <div class="stack-items">
+                        <span class="pill mono">RESTful Contract</span>
+                        <span class="pill mono">SQL Indexing</span>
+                        <span class="pill mono">CSRF / XSS / SQLi Prevention</span>
+                        <span class="pill mono">Clean Git History</span>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
-    
-    <!-- About Section -->
-    <section id="about" class="py-24 px-6">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-16 animate-slide-up">
-                <h2 class="text-4xl md:text-5xl font-bold mb-4">Tentang <span class="text-primary">Saya</span></h2>
-                <div class="w-24 h-1 bg-primary mx-auto rounded-full"></div>
-            </div>
-            
-            <div class="grid md:grid-cols-2 gap-12 items-center">
-                <div class="space-y-6 animate-slide-up">
-                    <h3 class="text-2xl font-semibold">Web Developer</h3>
-                    <p class="text-gray-300 leading-relaxed">
-                        Saya adalah <span class="text-primary font-semibold">Web Developer</span> yang berfokus pada pengembangan aplikasi menggunakan 
-                        <strong>Laravel</strong> untuk backend dan <strong>Python</strong> untuk berbagai keperluan seperti automation, data processing, dan API development.
-                    </p>
-                    <p class="text-gray-300 leading-relaxed">
-                        Saya memiliki pemahaman yang solid tentang konsep MVC, RESTful API, database design, dan version control dengan Git. 
-                        Setiap kode yang saya tulis mengutamakan clean code, security, dan maintainability.
-                    </p>
-                    <p class="text-gray-300 leading-relaxed">
-                        Saya selalu mengikuti perkembangan teknologi terbaru di ekosistem Laravel dan Python untuk memastikan solusi yang saya bangun tetap modern dan relevan.
-                    </p>
-                    
-                    <div class="grid grid-cols-3 gap-4 pt-4">
-                        <div class="glass-card rounded-lg p-4 text-center">
-                            <div class="text-3xl text-primary font-bold">10+</div>
-                            <div class="text-sm text-gray-400">Proyek Selesai</div>
-                        </div>
-                        <div class="glass-card rounded-lg p-4 text-center">
-                            <div class="text-3xl text-primary font-bold">100%</div>
-                            <div class="text-sm text-gray-400">Fokus Kualitas</div>
-                        </div>
-                        <div class="glass-card rounded-lg p-4 text-center">
-                            <div class="text-3xl text-primary font-bold">24/7</div>
-                            <div class="text-sm text-gray-400">Support</div>
-                        </div>
+        </section>
+
+        <!-- About & Workflow -->
+        <section id="about">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <span class="section-kicker mono">03 / Tentang &amp; Cara Kerja</span>
+                        <h2 class="section-title">Pendekatan dalam Membangun Sistem</h2>
                     </div>
                 </div>
-                
-                <div class="glass-card rounded-2xl p-8 animate-slide-up">
-                    <h3 class="text-2xl font-semibold mb-6">Tech Stack</h3>
-                    
-                    <div class="space-y-5">
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span><i class="fab fa-laravel text-red-400 mr-2"></i> Laravel / PHP</span>
-                                <span class="text-primary">Advanced</span>
+
+                <div class="about-grid">
+                    <div class="about-prose">
+                        <p>
+                            Saya adalah web developer yang terbiasa bekerja lintas backend dan frontend. Kekuatan utama saya ada pada ekosistem <strong>PHP/Laravel</strong> dan <strong>Python</strong> di sisi server serta data, dipadukan dengan <strong>React</strong> untuk membangun antarmuka yang cepat dan terukur.
+                        </p>
+                        <p>
+                            Saat mengerjakan proyek, saya memulai dari pemahaman alur bisnis dan pemodelan data terlebih dahulu sebelum menulis UI. Skema database yang tepat membuat fitur di masa depan jauh lebih mudah dikembangkan tanpa harus merombak ulang fondasi.
+                        </p>
+                        <p>
+                            Saya terbiasa mengerjakan aplikasi dari nol hingga siap produksi: mulai dari perancangan ERD, pembuatan endpoint API, integrasi frontend React, hingga penulisan script Python bila dibutuhkan untuk otomasi maupun pengolahan data.
+                        </p>
+                    </div>
+
+                    <div class="workflow-list" aria-label="Tahapan kerja pengembangan">
+                        <div class="workflow-item">
+                            <div class="workflow-title">
+                                <span class="workflow-num mono">01</span>
+                                <span>Pemodelan Data &amp; Kontrak API</span>
                             </div>
-                            <div class="w-full bg-white/10 rounded-full h-2">
-                                <div class="bg-primary h-2 rounded-full" style="width: 85%"></div>
-                            </div>
+                            <p>Menyusun struktur tabel, relasi, dan skema endpoint lebih dulu agar backend dan frontend berjalan selaras.</p>
                         </div>
-                        
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span><i class="fab fa-python text-blue-400 mr-2"></i> Python</span>
-                                <span class="text-primary">Intermediate</span>
+                        <div class="workflow-item">
+                            <div class="workflow-title">
+                                <span class="workflow-num mono">02</span>
+                                <span>Implementasi Terstruktur &amp; Aman</span>
                             </div>
-                            <div class="w-full bg-white/10 rounded-full h-2">
-                                <div class="bg-primary h-2 rounded-full" style="width: 75%"></div>
-                            </div>
+                            <p>Validasi input berlapis, otentikasi yang jelas, serta pemisahan logika bisnis agar kode mudah dirawat tim.</p>
                         </div>
-                        
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span><i class="fas fa-database text-yellow-400 mr-2"></i> MySQL / PostgreSQL</span>
-                                <span class="text-primary">Advanced</span>
+                        <div class="workflow-item">
+                            <div class="workflow-title">
+                                <span class="workflow-num mono">03</span>
+                                <span>UI Responsif &amp; Uji Alur Pengguna</span>
                             </div>
-                            <div class="w-full bg-white/10 rounded-full h-2">
-                                <div class="bg-primary h-2 rounded-full" style="width: 80%"></div>
-                            </div>
-                        </div>
-                        
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span><i class="fab fa-html5 text-orange-500 mr-2"></i> HTML, CSS, Blade</span>
-                                <span class="text-primary">Advanced</span>
-                            </div>
-                            <div class="w-full bg-white/10 rounded-full h-2">
-                                <div class="bg-primary h-2 rounded-full" style="width: 85%"></div>
-                            </div>
-                        </div>
-                        
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span><i class="fab fa-git-alt text-orange-500 mr-2"></i> Git & Version Control</span>
-                                <span class="text-primary">Intermediate</span>
-                            </div>
-                            <div class="w-full bg-white/10 rounded-full h-2">
-                                <div class="bg-primary h-2 rounded-full" style="width: 75%"></div>
-                            </div>
+                            <p>Memastikan setiap form, state loading, error handling, dan tampilan mobile bekerja mulus sebelum rilis.</p>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
-    
-    <!-- Skills Section -->
-    <section id="skills" class="py-24 px-6 bg-black/20">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-bold mb-4">Bidang <span class="text-primary">Keahlian</span></h2>
-                <div class="w-24 h-1 bg-primary mx-auto rounded-full"></div>
-                <p class="text-gray-400 mt-4">Apa yang bisa saya kerjakan untuk Anda</p>
-            </div>
-            
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="glass-card rounded-xl p-6 text-center">
-                    <div class="text-4xl text-primary mb-4">
-                        <i class="fab fa-laravel"></i>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <span class="section-kicker mono">04 / Kontak</span>
+                        <h2 class="section-title">Mari Diskusikan Proyek Anda</h2>
+                        <p class="section-desc">Butuh developer untuk membangun aplikasi Laravel, frontend React, atau script otomasi Python? Silakan hubungi saya langsung.</p>
                     </div>
-                    <h3 class="text-xl font-semibold mb-3">Laravel Development</h3>
-                    <p class="text-gray-400 text-sm">Membangun aplikasi web dengan Laravel mulai dari CRUD, authentication, RESTful API, hingga sistem yang kompleks dengan Eloquent ORM.</p>
                 </div>
-                
-                <div class="glass-card rounded-xl p-6 text-center">
-                    <div class="text-4xl text-primary mb-4">
-                        <i class="fab fa-python"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-3">Python Development</h3>
-                    <p class="text-gray-400 text-sm">Membuat script automation, web scraping, data processing, REST API dengan Flask/Django, dan berbagai utility Python lainnya.</p>
-                </div>
-                
-                <div class="glass-card rounded-xl p-6 text-center">
-                    <div class="text-4xl text-primary mb-4">
-                        <i class="fas fa-database"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-3">Database Design</h3>
-                    <p class="text-gray-400 text-sm">Merancang skema database yang efisien, normalisasi, optimasi query, dan migrasi database menggunakan Laravel migration.</p>
-                </div>
-                
-                <div class="glass-card rounded-xl p-6 text-center">
-                    <div class="text-4xl text-primary mb-4">
-                        <i class="fas fa-code-branch"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-3">API Development</h3>
-                    <p class="text-gray-400 text-sm">Membangun RESTful API dengan Laravel atau Python, dokumentasi API, dan integrasi dengan berbagai platform.</p>
-                </div>
-                
-                <div class="glass-card rounded-xl p-6 text-center">
-                    <div class="text-4xl text-primary mb-4">
-                        <i class="fas fa-shield-alt"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-3">Web Security</h3>
-                    <p class="text-gray-400 text-sm">Implementasi best practice keamanan web: CSRF protection, XSS prevention, SQL injection prevention, dan authentication yang aman.</p>
-                </div>
-                
-                <div class="glass-card rounded-xl p-6 text-center">
-                    <div class="text-4xl text-primary mb-4">
-                        <i class="fas fa-tachometer-alt"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-3">Performance</h3>
-                    <p class="text-gray-400 text-sm">Optimasi performa aplikasi, caching, lazy loading, dan database indexing untuk kecepatan loading yang optimal.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Projects Section -->
-    <section id="projects" class="py-24 px-6">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-bold mb-4">Portofolio <span class="text-primary">Proyek</span></h2>
-                <div class="w-24 h-1 bg-primary mx-auto rounded-full"></div>
-                <p class="text-gray-400 mt-4 max-w-2xl mx-auto">Beberapa proyek yang telah saya kerjakan</p>
-            </div>
-            
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Project 1 -->
-                <div class="glass-card rounded-xl overflow-hidden group">
-                    <img src="foto/Screenshot 2026-04-22 171547.png" 
-                         alt="Sistem Manajemen Proyek" 
-                         class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105">
-                    <div class="p-6">
-                        <h3 class="text-xl font-semibold mb-2">Sistem Manajemen Proyek</h3>
-                        <p class="text-gray-400 text-sm mb-4">Aplikasi manajemen proyek dengan fitur task assignment, progress tracking, dan report generation. Dibangun dengan Laravel 11 & MySQL.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="text-xs px-2 py-1 glass rounded">Laravel</span>
-                            <span class="text-xs px-2 py-1 glass rounded">Blade</span>
-                            <span class="text-xs px-2 py-1 glass rounded">MySQL</span>
-                            <span class="text-xs px-2 py-1 glass rounded">Tailwind</span>
+
+                <div class="contact-grid">
+                    <div>
+                        <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                            Saya terbuka untuk kerja sama proyek freelance, pengembangan fitur baru, perbaikan sistem lama, maupun diskusi peluang kerja full-time.
+                        </p>
+
+                        <div class="contact-methods">
+                            <div class="contact-box">
+                                <div>
+                                    <span class="contact-box-label mono">Email</span>
+                                    <span class="contact-box-value" id="email-text">jaffray.dev@example.com</span>
+                                </div>
+                                <button type="button" class="copy-btn mono" id="copy-email">Salin</button>
+                            </div>
+
+                            <div class="contact-box">
+                                <div>
+                                    <span class="contact-box-label mono">GitHub</span>
+                                    <span class="contact-box-value">github.com/Dacortez30</span>
+                                </div>
+                                <a href="https://github.com/Dacortez30" target="_blank" rel="noopener noreferrer" class="copy-btn mono">Buka</a>
+                            </div>
+
+                            <div class="contact-box">
+                                <div>
+                                    <span class="contact-box-label mono">Lokasi</span>
+                                    <span class="contact-box-value">Indonesia (Remote / Onsite)</span>
+                                </div>
+                                <span class="mono" style="font-size: 0.78rem; color: var(--text-muted);">WIB</span>
+                            </div>
                         </div>
-                        <a href="https://laporin-aja-id.vercel.app/" class="text-primary hover:text-indigo-400 text-sm inline-flex items-center gap-1">
-                            Lihat Detail <i class="fas fa-arrow-right ml-1 text-xs"></i>
-                        </a>
                     </div>
-                </div>
-                
-                <!-- Project 2 -->
-                <div class="glass-card rounded-xl overflow-hidden group">
-                    <img src="https://placehold.co/600x400/3b82f6/white?text=Web+Scraper" 
-                         alt="Web Scraper & Automation" 
-                         class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105">
-                    <div class="p-6">
-                        <h3 class="text-xl font-semibold mb-2">Web Scraper & Automation</h3>
-                        <p class="text-gray-400 text-sm mb-4">Tool scraping data otomatis dari berbagai website dengan fitur export ke Excel/CSV. Menggunakan Python, BeautifulSoup, dan Pandas.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="text-xs px-2 py-1 glass rounded">Python</span>
-                            <span class="text-xs px-2 py-1 glass rounded">BeautifulSoup</span>
-                            <span class="text-xs px-2 py-1 glass rounded">Pandas</span>
-                            <span class="text-xs px-2 py-1 glass rounded">Selenium</span>
+
+                    <form class="contact-form" id="contact-form">
+                        <div class="form-row">
+                            <div class="field">
+                                <label for="name">Nama</label>
+                                <input id="name" name="name" type="text" placeholder="Nama Anda" required>
+                            </div>
+                            <div class="field">
+                                <label for="email">Email</label>
+                                <input id="email" name="email" type="email" placeholder="nama@perusahaan.com" required>
+                            </div>
                         </div>
-                        <a href="#" class="text-primary hover:text-indigo-400 text-sm inline-flex items-center gap-1">
-                            Lihat Detail <i class="fas fa-arrow-right ml-1 text-xs"></i>
-                        </a>
-                    </div>
-                </div>
-                
-                <!-- Project 3 -->
-                <div class="glass-card rounded-xl overflow-hidden group">
-                    <img src="https://placehold.co/600x400/10b981/white?text=E-Commerce+API" 
-                         alt="E-Commerce API" 
-                         class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105">
-                    <div class="p-6">
-                        <h3 class="text-xl font-semibold mb-2">E-Commerce API</h3>
-                        <p class="text-gray-400 text-sm mb-4">RESTful API untuk aplikasi e-commerce dengan fitur authentication, product management, shopping cart, dan order processing.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="text-xs px-2 py-1 glass rounded">Laravel</span>
-                            <span class="text-xs px-2 py-1 glass rounded">API Resource</span>
-                            <span class="text-xs px-2 py-1 glass rounded">JWT Auth</span>
-                            <span class="text-xs px-2 py-1 glass rounded">Postman</span>
+
+                        <div class="field">
+                            <label for="subject">Kebutuhan Proyek</label>
+                            <input id="subject" name="subject" type="text" placeholder="Contoh: Pembuatan REST API Laravel / Dashboard React" required>
                         </div>
-                        <a href="#" class="text-primary hover:text-indigo-400 text-sm inline-flex items-center gap-1">
-                            Lihat Detail <i class="fas fa-arrow-right ml-1 text-xs"></i>
-                        </a>
-                    </div>
+
+                        <div class="field">
+                            <label for="message">Detail Singkat</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Ceritakan konteks singkat, target waktu, atau stack yang dibutuhkan..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Kirim Pesan</button>
+
+                        <div class="form-feedback" id="form-feedback" role="status" aria-live="polite">
+                            Draf pesan siap dikirim melalui aplikasi email Anda. Terima kasih sudah menghubungi!
+                        </div>
+                    </form>
                 </div>
             </div>
-            
-            <div class="text-center mt-12">
-                <a href="#" class="inline-flex items-center gap-2 px-6 py-3 glass rounded-full hover:bg-white/10 transition-all duration-300">
-                    Lihat Semua Proyek
-                    <i class="fas fa-arrow-right text-sm"></i>
-                </a>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Certificate Section -->
-    <section id="certificates" class="py-24 px-6 bg-black/20">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl md:text-4xl font-bold mb-2">Sertifikat</h2>
-                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
-                <p class="text-gray-400 mt-3">Pelatihan yang pernah saya ikuti</p>
-            </div>
-            
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-                <!-- Certificate 1 -->
-                <div class="glass-card rounded-xl p-3 flex items-center gap-4 hover:border-primary/50 transition-all duration-300 cursor-pointer" onclick="window.open('#', '_blank')">
-                    <img src="https://placehold.co/60x60/6366f1/white?text=Cert" 
-                         alt="Sertifikat" 
-                         class="w-14 h-14 rounded-lg object-cover">
-                    <div class="flex-1">
-                        <h4 class="font-semibold text-sm md:text-base">Nama Sertifikat 1</h4>
-                        <p class="text-xs text-gray-400">Penyelenggara · Tahun</p>
-                    </div>
-                    <i class="fas fa-external-link-alt text-xs text-gray-500"></i>
-                </div>
-                
-                <!-- Certificate 2 -->
-                <div class="glass-card rounded-xl p-3 flex items-center gap-4 hover:border-primary/50 transition-all duration-300 cursor-pointer" onclick="window.open('#', '_blank')">
-                    <img src="https://placehold.co/60x60/10b981/white?text=Cert" 
-                         alt="Sertifikat" 
-                         class="w-14 h-14 rounded-lg object-cover">
-                    <div class="flex-1">
-                        <h4 class="font-semibold text-sm md:text-base">Nama Sertifikat 2</h4>
-                        <p class="text-xs text-gray-400">Penyelenggara · Tahun</p>
-                    </div>
-                    <i class="fas fa-external-link-alt text-xs text-gray-500"></i>
-                </div>
-                
-                <!-- Certificate 3 -->
-                <div class="glass-card rounded-xl p-3 flex items-center gap-4 hover:border-primary/50 transition-all duration-300 cursor-pointer" onclick="window.open('#', '_blank')">
-                    <img src="https://placehold.co/60x60/8b5cf6/white?text=Cert" 
-                         alt="Sertifikat" 
-                         class="w-14 h-14 rounded-lg object-cover">
-                    <div class="flex-1">
-                        <h4 class="font-semibold text-sm md:text-base">Nama Sertifikat 3</h4>
-                        <p class="text-xs text-gray-400">Penyelenggara · Tahun</p>
-                    </div>
-                    <i class="fas fa-external-link-alt text-xs text-gray-500"></i>
-                </div>
-                
-                <!-- Certificate 4 -->
-                <div class="glass-card rounded-xl p-3 flex items-center gap-4 hover:border-primary/50 transition-all duration-300 cursor-pointer" onclick="window.open('#', '_blank')">
-                    <img src="https://placehold.co/60x60/ef4444/white?text=Cert" 
-                         alt="Sertifikat" 
-                         class="w-14 h-14 rounded-lg object-cover">
-                    <div class="flex-1">
-                        <h4 class="font-semibold text-sm md:text-base">Nama Sertifikat 4</h4>
-                        <p class="text-xs text-gray-400">Penyelenggara · Tahun</p>
-                    </div>
-                    <i class="fas fa-external-link-alt text-xs text-gray-500"></i>
-                </div>
-                
-                <!-- Certificate 5 -->
-                <div class="glass-card rounded-xl p-3 flex items-center gap-4 hover:border-primary/50 transition-all duration-300 cursor-pointer" onclick="window.open('#', '_blank')">
-                    <img src="https://placehold.co/60x60/f59e0b/white?text=Cert" 
-                         alt="Sertifikat" 
-                         class="w-14 h-14 rounded-lg object-cover">
-                    <div class="flex-1">
-                        <h4 class="font-semibold text-sm md:text-base">Nama Sertifikat 5</h4>
-                        <p class="text-xs text-gray-400">Penyelenggara · Tahun</p>
-                    </div>
-                    <i class="fas fa-external-link-alt text-xs text-gray-500"></i>
-                </div>
-                
-                <!-- Certificate 6 -->
-                <div class="glass-card rounded-xl p-3 flex items-center gap-4 opacity-60 border border-dashed border-white/20">
-                    <div class="w-14 h-14 rounded-lg bg-white/5 flex items-center justify-center">
-                        <i class="fas fa-plus text-xl text-gray-500"></i>
-                    </div>
-                    <div class="flex-1">
-                        <h4 class="font-semibold text-sm md:text-base text-gray-400">Slot Sertifikat</h4>
-                        <p class="text-xs text-gray-500">Siap diisi</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    
+        </section>
+    </main>
+
     <!-- Footer -->
-    <footer class="py-8 px-6 border-t border-white/10">
-        <div class="max-w-6xl mx-auto text-center text-gray-400 text-sm">
-            <p>&copy; 2026 Jaffray | Web Developer (Laravel & Python)</p>
-            <p class="text-xs mt-2 text-gray-500">Available for freelance & collaboration</p>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span class="mono">&copy; 2026 Jaffray — PHP, Laravel, React &amp; Python</span>
+            <a href="#home" class="muted-link mono">Kembali ke atas &uarr;</a>
         </div>
     </footer>
-    
-    <!-- JavaScript -->
+
+    <!-- Project Architecture Modal -->
+    <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <div>
+                    <span class="mono" id="modal-meta" style="font-size: 0.75rem; color: var(--text-muted);"></span>
+                    <h3 id="modal-title" style="font-size: 1.15rem; font-weight: 700;"></h3>
+                </div>
+                <button type="button" class="icon-btn" id="modal-close" aria-label="Tutup detail proyek">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M18 6 6 18M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p id="modal-summary" style="color: var(--text-secondary); font-size: 0.94rem;"></p>
+
+                <h4>Arsitektur &amp; Fitur Utama</h4>
+                <ul id="modal-points"></ul>
+
+                <h4>Stack Teknologi</h4>
+                <div id="modal-tags" class="project-tags" style="margin-bottom: 18px;"></div>
+
+                <div id="modal-link-wrap"></div>
+            </div>
+        </div>
+    </div>
+
     <script>
-        const menuBtn = document.getElementById('menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        
-        menuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-        
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                mobileMenu.classList.add('hidden');
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
+        (function () {
+            const root = document.documentElement;
+            const themeToggle = document.getElementById('theme-toggle');
+            const sunIcon = document.getElementById('theme-icon-sun');
+            const moonIcon = document.getElementById('theme-icon-moon');
+
+            function applyTheme(theme) {
+                root.setAttribute('data-theme', theme);
+                sunIcon.style.display = theme === 'dark' ? 'block' : 'none';
+                moonIcon.style.display = theme === 'light' ? 'block' : 'none';
+                try {
+                    localStorage.setItem('portfolio-theme', theme);
+                } catch (_) {}
+            }
+
+            const savedTheme = (() => {
+                try { return localStorage.getItem('portfolio-theme'); } catch (_) { return null; }
+            })();
+            applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+
+            themeToggle.addEventListener('click', () => {
+                const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                applyTheme(next);
+            });
+
+            // Mobile nav
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileNav = document.getElementById('mobile-nav');
+            menuToggle.addEventListener('click', () => {
+                const isOpen = mobileNav.classList.toggle('open');
+                menuToggle.setAttribute('aria-expanded', String(isOpen));
+            });
+
+            mobileNav.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileNav.classList.remove('open');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            // Project stack filter
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const projectCards = document.querySelectorAll('.project-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    const filter = btn.dataset.filter;
+                    projectCards.forEach(card => {
+                        const tags = card.dataset.tags || '';
+                        const match = filter === 'all' || tags.split(' ').includes(filter);
+                        card.classList.toggle('hidden-card', !match);
                     });
+                });
+            });
+
+            // Project detail modal data
+            const projectDetails = {
+                laporinaja: {
+                    meta: 'Web Application · Public Service',
+                    title: 'LaporinAja — Platform Pengaduan Masyarakat',
+                    summary: 'Aplikasi layanan pengaduan dan aspirasi publik yang menghubungkan warga dengan portal admin penanganan laporan secara terstruktur.',
+                    points: [
+                        'Halaman publik responsif untuk pembuatan laporan dan pengenalan layanan.',
+                        'Portal admin terpisah untuk verifikasi, pembaruan status, dan pengelolaan laporan masuk.',
+                        'Pemisahan antarmuka frontend dan backend API untuk kemudahan pemeliharaan dan deployment.'
+                    ],
+                    tags: ['React', 'Laravel', 'PHP', 'REST API', 'MySQL'],
+                    url: 'https://laporin-aja-id.vercel.app/'
+                },
+                inventory: {
+                    meta: 'Studi Kasus · Backend API & SPA Dashboard',
+                    title: 'Sistem Inventaris & Manajemen Order',
+                    summary: 'Sistem manajemen stok dan pesanan untuk operasional bisnis kecil-menengah dengan kontrol akses berbasis peran.',
+                    points: [
+                        'Otentikasi berbasis token (Laravel Sanctum) dengan pembagian hak akses Admin dan Staff.',
+                        'Pencatatan riwayat stok masuk/keluar secara atomik menggunakan database transaction.',
+                        'Dashboard React dengan filter data, paginasi server-side, dan validasi form real-time.'
+                    ],
+                    tags: ['Laravel', 'PHP 8', 'React', 'MySQL', 'Sanctum'],
+                    url: ''
+                },
+                'python-pipeline': {
+                    meta: 'Studi Kasus · Automation & Data Processing',
+                    title: 'Otomasi Ekstraksi & Sinkronisasi Data',
+                    summary: 'Pipeline Python untuk mengumpulkan data produk/referensi secara terjadwal, menormalisasi format, dan menyajikan ringkasan laporan.',
+                    points: [
+                        'Ekstraksi data otomatis dengan retry handling dan rate limiting yang aman.',
+                        'Pembersihan data, deduplikasi, dan konversi format menggunakan Pandas.',
+                        'Sinkronisasi upsert ke PostgreSQL serta ekspor laporan ke Excel/CSV dan endpoint FastAPI.'
+                    ],
+                    tags: ['Python 3', 'FastAPI', 'Pandas', 'BeautifulSoup', 'PostgreSQL'],
+                    url: ''
+                }
+            };
+
+            const modal = document.getElementById('project-modal');
+            const modalMeta = document.getElementById('modal-meta');
+            const modalTitle = document.getElementById('modal-title');
+            const modalSummary = document.getElementById('modal-summary');
+            const modalPoints = document.getElementById('modal-points');
+            const modalTags = document.getElementById('modal-tags');
+            const modalLinkWrap = document.getElementById('modal-link-wrap');
+            const modalClose = document.getElementById('modal-close');
+
+            function openModal(key) {
+                const item = projectDetails[key];
+                if (!item) return;
+
+                modalMeta.textContent = item.meta;
+                modalTitle.textContent = item.title;
+                modalSummary.textContent = item.summary;
+
+                modalPoints.innerHTML = item.points.map(p => `<li>${p}</li>`).join('');
+                modalTags.innerHTML = item.tags.map(t => `<span class="pill mono">${t}</span>`).join('');
+
+                modalLinkWrap.innerHTML = item.url
+                    ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Kunjungi Live Site</a>`
+                    : '';
+
+                modal.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal() {
+                modal.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+
+            document.querySelectorAll('.open-detail').forEach(btn => {
+                btn.addEventListener('click', () => openModal(btn.dataset.project));
+            });
+
+            modalClose.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+            });
+
+            // Copy email
+            const copyBtn = document.getElementById('copy-email');
+            const emailText = document.getElementById('email-text').textContent.trim();
+            copyBtn.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(emailText);
+                    copyBtn.textContent = 'Tersalin';
+                    setTimeout(() => { copyBtn.textContent = 'Salin'; }, 1800);
+                } catch (_) {
+                    copyBtn.textContent = 'Salin manual';
                 }
             });
-        });
-        
-        window.addEventListener('scroll', () => {
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 50) {
-                navbar.style.background = 'rgba(15, 23, 42, 0.95)';
-            } else {
-                navbar.style.background = 'rgba(15, 23, 42, 0.8)';
-            }
-        });
-        
-        const contactForm = document.getElementById('contact-form');
-        if (contactForm) {
+
+            // Contact form -> mailto draft + inline confirmation
+            const contactForm = document.getElementById('contact-form');
+            const feedback = document.getElementById('form-feedback');
+
             contactForm.addEventListener('submit', (e) => {
                 e.preventDefault();
-                alert('Terima kasih! Pesan Anda telah terkirim. Saya akan segera menghubungi Anda.');
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const subject = document.getElementById('subject').value.trim();
+                const message = document.getElementById('message').value.trim();
+
+                const body = encodeURIComponent(`Halo Jaffray,\n\nNama: ${name}\nEmail: ${email}\n\n${message}`);
+                const mailtoUrl = `mailto:${emailText}?subject=${encodeURIComponent(subject)}&body=${body}`;
+
+                feedback.classList.add('show');
+                window.location.href = mailtoUrl;
                 contactForm.reset();
             });
-        }
-        
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-        
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
-        
-        document.querySelectorAll('.animate-slide-up').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(30px)';
-            el.style.transition = 'all 0.6s ease-out';
-            observer.observe(el);
-        });
+        })();
     </script>
 </body>
 </html>
