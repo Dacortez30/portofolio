@@ -390,6 +390,24 @@
             justify-content: center;
         }
 
+        .pillar-icon svg {
+            width: 22px;
+            height: 22px;
+            display: block;
+        }
+
+        .tech-badge-icon svg {
+            width: 24px;
+            height: 24px;
+            display: block;
+        }
+
+        .flip-icon svg {
+            width: 24px;
+            height: 24px;
+            display: block;
+        }
+
         .pillar-label {
             font-size: 0.82rem;
             font-weight: 600;
@@ -1433,22 +1451,47 @@
                     <!-- 4 Core Skill Pillars -->
                     <div class="hero-pillars">
                         <div class="pillar-card">
-                            <div class="pillar-icon mono">PHP</div>
+                            <div class="pillar-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#FF2D20" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M2.5 5.5 5.5 3.8 8.5 5.5v8.5l5 2.8 5-2.8V8.2l-3-1.7-3 1.7v4.5"/>
+                                    <path d="M2.5 5.5 5.5 7.2 8.5 5.5M5.5 7.2V16l8 4.4 5-2.8v-3.6M15.5 8.2l3 1.7 3-1.7M21.5 8.2v4.6l-3 1.7M13.5 16.8v3.6M8.5 14l4-2.2"/>
+                                </svg>
+                            </div>
                             <div class="pillar-label">PHP &amp; Laravel</div>
                             <div class="pillar-sub">Backend &amp; API</div>
                         </div>
                         <div class="pillar-card">
-                            <div class="pillar-icon mono">JSX</div>
+                            <div class="pillar-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <circle cx="12" cy="12" r="2" fill="#38BDF8"/>
+                                    <g stroke="#38BDF8" stroke-width="1.3">
+                                        <ellipse cx="12" cy="12" rx="10" ry="4"/>
+                                        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/>
+                                        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>
+                                    </g>
+                                </svg>
+                            </div>
                             <div class="pillar-label">React</div>
                             <div class="pillar-sub">SPA &amp; UI</div>
                         </div>
                         <div class="pillar-card">
-                            <div class="pillar-icon mono">PY</div>
+                            <div class="pillar-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path fill="#3776AB" d="M11.9 2.5c-4.7 0-4.4 2-4.4 2v2.1h4.5v.6H5.7S2.5 6.8 2.5 11.7c0 4.8 2.8 4.6 2.8 4.6h1.7v-2.2s-.1-2.8 2.7-2.8h4.5s2.5 0 2.5-2.4V4.9s.4-2.4-4.8-2.4Zm-2.5 1.4a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6Z"/>
+                                    <path fill="#FFD43B" d="M12.1 21.5c4.7 0 4.4-2 4.4-2v-2.1H12v-.6h6.3s3.2.4 3.2-4.5c0-4.8-2.8-4.6-2.8-4.6H17v2.2s.1 2.8-2.7 2.8H9.8s-2.5 0-2.5 2.4v4s-.4 2.4 4.8 2.4Zm2.5-1.4a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6Z"/>
+                                </svg>
+                            </div>
                             <div class="pillar-label">Python</div>
                             <div class="pillar-sub">Otomasi &amp; Data</div>
                         </div>
                         <div class="pillar-card">
-                            <div class="pillar-icon mono">SQL</div>
+                            <div class="pillar-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <ellipse cx="12" cy="5" rx="8" ry="3"/>
+                                    <path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/>
+                                    <path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/>
+                                </svg>
+                            </div>
                             <div class="pillar-label">Database</div>
                             <div class="pillar-sub">MySQL / Postgres</div>
                         </div>
@@ -1561,47 +1604,97 @@
 
                         <div class="tech-grid">
                             <div class="tech-tile">
-                                <div class="tech-badge-icon mono">PHP</div>
+                                <div class="tech-badge-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24">
+                                        <ellipse cx="12" cy="12" rx="10.5" ry="6.2" fill="#777BB4"/>
+                                        <text x="12" y="14.7" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="8.2" font-weight="800" font-style="italic">php</text>
+                                    </svg>
+                                </div>
                                 <div class="tech-name">PHP 8</div>
                                 <div class="tech-cat">Server-side</div>
                             </div>
                             <div class="tech-tile">
-                                <div class="tech-badge-icon mono">LV</div>
+                                <div class="tech-badge-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="#FF2D20" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M2.5 5.5 5.5 3.8 8.5 5.5v8.5l5 2.8 5-2.8V8.2l-3-1.7-3 1.7v4.5"/>
+                                        <path d="M2.5 5.5 5.5 7.2 8.5 5.5M5.5 7.2V16l8 4.4 5-2.8v-3.6M15.5 8.2l3 1.7 3-1.7M21.5 8.2v4.6l-3 1.7M13.5 16.8v3.6M8.5 14l4-2.2"/>
+                                    </svg>
+                                </div>
                                 <div class="tech-name">Laravel</div>
                                 <div class="tech-cat">MVC &amp; API</div>
                             </div>
                             <div class="tech-tile">
-                                <div class="tech-badge-icon mono">RX</div>
+                                <div class="tech-badge-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none">
+                                        <circle cx="12" cy="12" r="2" fill="#38BDF8"/>
+                                        <g stroke="#38BDF8" stroke-width="1.3">
+                                            <ellipse cx="12" cy="12" rx="10" ry="4"/>
+                                            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/>
+                                            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>
+                                        </g>
+                                    </svg>
+                                </div>
                                 <div class="tech-name">React</div>
                                 <div class="tech-cat">Frontend SPA</div>
                             </div>
                             <div class="tech-tile">
-                                <div class="tech-badge-icon mono">PY</div>
+                                <div class="tech-badge-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24">
+                                        <path fill="#3776AB" d="M11.9 2.5c-4.7 0-4.4 2-4.4 2v2.1h4.5v.6H5.7S2.5 6.8 2.5 11.7c0 4.8 2.8 4.6 2.8 4.6h1.7v-2.2s-.1-2.8 2.7-2.8h4.5s2.5 0 2.5-2.4V4.9s.4-2.4-4.8-2.4Zm-2.5 1.4a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6Z"/>
+                                        <path fill="#FFD43B" d="M12.1 21.5c4.7 0 4.4-2 4.4-2v-2.1H12v-.6h6.3s3.2.4 3.2-4.5c0-4.8-2.8-4.6-2.8-4.6H17v2.2s.1 2.8-2.7 2.8H9.8s-2.5 0-2.5 2.4v4s-.4 2.4 4.8 2.4Zm2.5-1.4a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6Z"/>
+                                    </svg>
+                                </div>
                                 <div class="tech-name">Python</div>
                                 <div class="tech-cat">Automation</div>
                             </div>
                             <div class="tech-tile">
-                                <div class="tech-badge-icon mono">SQL</div>
+                                <div class="tech-badge-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <ellipse cx="12" cy="5.5" rx="7.5" ry="2.8" stroke="#00758F"/>
+                                        <path d="M4.5 5.5v13c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v-13" stroke="#00758F"/>
+                                        <path d="M4.5 12c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8" stroke="#F29111"/>
+                                    </svg>
+                                </div>
                                 <div class="tech-name">MySQL</div>
                                 <div class="tech-cat">Database</div>
                             </div>
                             <div class="tech-tile">
-                                <div class="tech-badge-icon mono">PG</div>
+                                <div class="tech-badge-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none">
+                                        <path d="M12 3c-4.4 0-7.5 2.3-7.5 6.4 0 2.6 1.2 4.9 3.2 6.2.5.3.8.9.8 1.5v2.3c0 .9.7 1.6 1.6 1.6h.8c.7 0 1.3-.5 1.4-1.2l.4-2.3h.6l.4 2.3c.1.7.7 1.2 1.4 1.2h.8c.9 0 1.6-.7 1.6-1.6v-3.5c1.3-1.3 2-3.2 2-5.5C19.5 5.3 16.4 3 12 3Z" stroke="#336791" stroke-width="1.7" stroke-linejoin="round"/>
+                                        <circle cx="9.8" cy="9" r="1" fill="#336791"/>
+                                        <circle cx="14.2" cy="9" r="1" fill="#336791"/>
+                                        <path d="M12 11.5v4" stroke="#336791" stroke-width="1.6" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
                                 <div class="tech-name">PostgreSQL</div>
                                 <div class="tech-cat">Database</div>
                             </div>
                             <div class="tech-tile">
-                                <div class="tech-badge-icon mono">JS</div>
+                                <div class="tech-badge-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24">
+                                        <rect x="2.5" y="2.5" width="19" height="19" rx="3.2" fill="#F7DF1E"/>
+                                        <text x="16.2" y="18.6" text-anchor="middle" fill="#111827" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800">JS</text>
+                                    </svg>
+                                </div>
                                 <div class="tech-name">JavaScript</div>
                                 <div class="tech-cat">ES6+</div>
                             </div>
                             <div class="tech-tile">
-                                <div class="tech-badge-icon mono">TW</div>
+                                <div class="tech-badge-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24">
+                                        <path fill="#38BDF8" d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35.98 1 2.12 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C15.61 7.15 14.47 6 12 6Zm-5 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35.98 1 2.12 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C10.61 13.15 9.47 12 7 12Z"/>
+                                    </svg>
+                                </div>
                                 <div class="tech-name">Tailwind CSS</div>
                                 <div class="tech-cat">Styling</div>
                             </div>
                             <div class="tech-tile">
-                                <div class="tech-badge-icon mono">GIT</div>
+                                <div class="tech-badge-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24">
+                                        <path fill="#F05032" d="M21.4 11.1 12.9 2.6a1.3 1.3 0 0 0-1.8 0L9.3 4.4l2.2 2.2a1.5 1.5 0 0 1 1.9 1.9l2.1 2.1a1.5 1.5 0 1 1-.9.9l-2-2v5.2a1.5 1.5 0 1 1-1.2 0V9.4a1.5 1.5 0 0 1-.8-2L8.4 5.2 2.6 11a1.3 1.3 0 0 0 0 1.8l8.5 8.5a1.3 1.3 0 0 0 1.8 0l8.5-8.5a1.3 1.3 0 0 0 0-1.8Z"/>
+                                    </svg>
+                                </div>
                                 <div class="tech-name">Git &amp; REST</div>
                                 <div class="tech-cat">Workflow</div>
                             </div>
@@ -1770,7 +1863,12 @@
                         <div class="flip-card-inner">
                             <div class="flip-face flip-front">
                                 <div class="flip-top">
-                                    <div class="flip-icon mono">PHP</div>
+                                    <div class="flip-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="#FF2D20" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M2.5 5.5 5.5 3.8 8.5 5.5v8.5l5 2.8 5-2.8V8.2l-3-1.7-3 1.7v4.5"/>
+                                            <path d="M2.5 5.5 5.5 7.2 8.5 5.5M5.5 7.2V16l8 4.4 5-2.8v-3.6M15.5 8.2l3 1.7 3-1.7M21.5 8.2v4.6l-3 1.7M13.5 16.8v3.6M8.5 14l4-2.2"/>
+                                        </svg>
+                                    </div>
                                     <span class="flip-tag mono">Backend</span>
                                 </div>
                                 <h3>Aplikasi &amp; API Laravel</h3>
@@ -1797,7 +1895,16 @@
                         <div class="flip-card-inner">
                             <div class="flip-face flip-front">
                                 <div class="flip-top">
-                                    <div class="flip-icon mono">JSX</div>
+                                    <div class="flip-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none">
+                                            <circle cx="12" cy="12" r="2" fill="#38BDF8"/>
+                                            <g stroke="#38BDF8" stroke-width="1.3">
+                                                <ellipse cx="12" cy="12" rx="10" ry="4"/>
+                                                <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/>
+                                                <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>
+                                            </g>
+                                        </svg>
+                                    </div>
                                     <span class="flip-tag mono">Frontend</span>
                                 </div>
                                 <h3>Antarmuka Web React</h3>
@@ -1824,7 +1931,12 @@
                         <div class="flip-card-inner">
                             <div class="flip-face flip-front">
                                 <div class="flip-top">
-                                    <div class="flip-icon mono">PY</div>
+                                    <div class="flip-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24">
+                                            <path fill="#3776AB" d="M11.9 2.5c-4.7 0-4.4 2-4.4 2v2.1h4.5v.6H5.7S2.5 6.8 2.5 11.7c0 4.8 2.8 4.6 2.8 4.6h1.7v-2.2s-.1-2.8 2.7-2.8h4.5s2.5 0 2.5-2.4V4.9s.4-2.4-4.8-2.4Zm-2.5 1.4a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6Z"/>
+                                            <path fill="#FFD43B" d="M12.1 21.5c4.7 0 4.4-2 4.4-2v-2.1H12v-.6h6.3s3.2.4 3.2-4.5c0-4.8-2.8-4.6-2.8-4.6H17v2.2s.1 2.8-2.7 2.8H9.8s-2.5 0-2.5 2.4v4s-.4 2.4 4.8 2.4Zm2.5-1.4a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6Z"/>
+                                        </svg>
+                                    </div>
                                     <span class="flip-tag mono">Automation</span>
                                 </div>
                                 <h3>Script &amp; Service Python</h3>
