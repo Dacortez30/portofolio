@@ -770,7 +770,7 @@
 
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 22px;
         }
 
@@ -1718,8 +1718,10 @@
                         Klik kartu proyek mana saja untuk membuka pop-up detail arsitektur, fitur utama, dan tautan terkait.
                     </p>
 
-                    <div class="filter-bar" role="tablist" aria-label="Filter proyek berdasarkan teknologi">
+                    <div class="filter-bar" role="tablist" aria-label="Filter proyek berdasarkan kategori dan teknologi">
                         <button type="button" class="filter-btn active" data-filter="all">Semua Proyek</button>
+                        <button type="button" class="filter-btn" data-filter="umum">Umum</button>
+                        <button type="button" class="filter-btn" data-filter="gereja">Gereja</button>
                         <button type="button" class="filter-btn" data-filter="laravel">Laravel / PHP</button>
                         <button type="button" class="filter-btn" data-filter="react">React</button>
                         <button type="button" class="filter-btn" data-filter="python">Python</button>
@@ -1728,13 +1730,13 @@
 
                 <div class="projects-grid">
                     <!-- Project 1: LaporinAja -->
-                    <article class="project-card reveal" data-project="laporinaja" data-tags="laravel react php">
+                    <article class="project-card reveal" data-project="laporinaja" data-tags="umum laravel react php">
                         <div class="project-thumb">
                             <img src="foto/Screenshot 2026-04-22 171547.png" alt="Tampilan platform pengaduan masyarakat LaporinAja" loading="lazy">
-                            <span class="project-badge mono">Live</span>
+                            <span class="project-badge mono">Umum · Live</span>
                         </div>
                         <div class="project-body">
-                            <div class="project-meta mono">Web Application · Public Service</div>
+                            <div class="project-meta mono">Umum · Public Service Web App</div>
                             <h3 class="project-title">LaporinAja — Platform Pengaduan</h3>
                             <p class="project-summary">
                                 Platform pengaduan dan aspirasi masyarakat dengan alur pengiriman laporan, pelacakan status penanganan, serta portal admin verifikasi.
@@ -1763,13 +1765,13 @@
                     </article>
 
                     <!-- Project 2: CintaBaca (Real Live Project) -->
-                    <article class="project-card reveal" data-project="cintabaca" data-tags="laravel php">
+                    <article class="project-card reveal" data-project="cintabaca" data-tags="umum laravel php">
                         <div class="project-thumb">
                             <img src="foto/image.png" alt="Tampilan perpustakaan digital cerita dan buku bergambar CintaBaca" loading="lazy">
-                            <span class="project-badge mono">Live</span>
+                            <span class="project-badge mono">Umum · Live</span>
                         </div>
                         <div class="project-body">
-                            <div class="project-meta mono">Digital Library · Laravel Monolith</div>
+                            <div class="project-meta mono">Umum · Digital Library</div>
                             <h3 class="project-title">CintaBaca — Perpustakaan Digital</h3>
                             <p class="project-summary">
                                 Platform perpustakaan digital cerita dan buku bergambar dengan katalog gratis/premium, pembaca e-book web, ulasan pembaca, dwibahasa (ID/EN), serta integrasi pembayaran Midtrans.
@@ -1797,8 +1799,84 @@
                         </div>
                     </article>
 
-                    <!-- Project 3: Python Automation & Data Pipeline -->
-                    <article class="project-card reveal" data-project="python-pipeline" data-tags="python">
+                    <!-- Project 3: JCWorship Studio (Real Live Project - Gereja) -->
+                    <article class="project-card reveal" data-project="jcworship" data-tags="gereja">
+                        <div class="project-thumb" aria-hidden="true">
+                            <svg viewBox="0 0 400 250" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="400" height="250" fill="#0d1118"/>
+                                <rect x="16" y="16" width="368" height="218" rx="8" fill="#131923" stroke="#283142"/>
+                                <rect x="16" y="16" width="368" height="26" rx="8" fill="#1a2230"/>
+                                <text x="28" y="33" fill="#e5e7eb" font-family="sans-serif" font-size="9.5" font-weight="700">JCWorship — Operator Console</text>
+                                <rect x="206" y="21" width="52" height="16" rx="4" fill="#10b981"/>
+                                <text x="232" y="32" text-anchor="middle" fill="#052016" font-family="sans-serif" font-size="8" font-weight="700">Go Live</text>
+                                <rect x="296" y="21" width="78" height="16" rx="8" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-opacity="0.5"/>
+                                <text x="335" y="32" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="7.5">Proyektor Aktif</text>
+                                <!-- Pane 1: Schedule -->
+                                <rect x="26" y="52" width="96" height="170" rx="5" fill="#0f141d" stroke="#232c3b"/>
+                                <text x="34" y="67" fill="#9ca3af" font-family="sans-serif" font-size="8.5" font-weight="700">Schedule (4)</text>
+                                <rect x="33" y="75" width="82" height="26" rx="4" fill="#1d2738" stroke="#3b82f6" stroke-opacity="0.5"/>
+                                <text x="39" y="87" fill="#f3f4f6" font-family="sans-serif" font-size="7.5" font-weight="600">1. Kasih Setia-Mu</text>
+                                <text x="39" y="96" fill="#9ca3af" font-family="sans-serif" font-size="6.5">3 slide · Preview</text>
+                                <rect x="33" y="106" width="82" height="26" rx="4" fill="#142320" stroke="#10b981" stroke-opacity="0.5"/>
+                                <text x="39" y="118" fill="#f3f4f6" font-family="sans-serif" font-size="7.5" font-weight="600">2. Karya Terbesar</text>
+                                <text x="39" y="127" fill="#34d399" font-family="sans-serif" font-size="6.5">2 slide · ON AIR</text>
+                                <rect x="33" y="137" width="82" height="24" rx="4" fill="#151b26"/>
+                                <text x="39" y="152" fill="#9ca3af" font-family="sans-serif" font-size="7">3. Yohanes 3:16 (AYT)</text>
+                                <rect x="33" y="166" width="82" height="24" rx="4" fill="#151b26"/>
+                                <text x="39" y="181" fill="#9ca3af" font-family="sans-serif" font-size="7">4. Khotbah.pptx</text>
+                                <!-- Pane 2: Preview -->
+                                <rect x="130" y="52" width="120" height="170" rx="5" fill="#0f141d" stroke="#232c3b"/>
+                                <text x="138" y="67" fill="#93c5fd" font-family="sans-serif" font-size="8.5" font-weight="700">PREVIEW</text>
+                                <rect x="138" y="76" width="104" height="62" rx="4" fill="#172554" stroke="#3b82f6" stroke-opacity="0.45"/>
+                                <text x="190" y="103" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="8" font-weight="600">Kasih Setia-Mu</text>
+                                <text x="190" y="115" text-anchor="middle" fill="#bfdbfe" font-family="sans-serif" font-size="7">Yang Kurasakan</text>
+                                <rect x="138" y="148" width="48" height="24" rx="3" fill="#1a2230" stroke="#3b82f6"/>
+                                <rect x="192" y="148" width="48" height="24" rx="3" fill="#161c28"/>
+                                <rect x="138" y="178" width="48" height="24" rx="3" fill="#161c28"/>
+                                <!-- Pane 3: Live Output -->
+                                <rect x="258" y="52" width="116" height="170" rx="5" fill="#0f141d" stroke="#10b981" stroke-opacity="0.45"/>
+                                <text x="266" y="67" fill="#34d399" font-family="sans-serif" font-size="8.5" font-weight="700">LIVE OUTPUT</text>
+                                <rect x="266" y="76" width="100" height="62" rx="4" fill="#1b1438" stroke="#10b981"/>
+                                <text x="316" y="103" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="8" font-weight="700">Karya Terbesar</text>
+                                <text x="316" y="115" text-anchor="middle" fill="#fde68a" font-family="sans-serif" font-size="7">Di Dalam Hidupku</text>
+                                <rect x="266" y="148" width="100" height="54" rx="4" fill="#141a24" stroke="#232c3b"/>
+                                <text x="274" y="164" fill="#9ca3af" font-family="monospace" font-size="7">Stage Wi-Fi + QR</text>
+                                <text x="274" y="177" fill="#34d399" font-family="monospace" font-size="7">Alkitab AYT 66 Kitab</text>
+                                <text x="274" y="190" fill="#9ca3af" font-family="monospace" font-size="7">PPTX · Dual-Screen</text>
+                            </svg>
+                            <span class="project-badge mono">Gereja · Live</span>
+                        </div>
+                        <div class="project-body">
+                            <div class="project-meta mono">Gereja · Windows Desktop App</div>
+                            <h3 class="project-title">JCWorship Studio — Presentasi Ibadah</h3>
+                            <p class="project-summary">
+                                Software presentasi ibadah gereja offline untuk Windows dengan Dual-Screen Proyektor otomatis, Alkitab 66 kitab (Import JSON AYT), impor PowerPoint 2 mode, dan Stage Display Wi-Fi + QR Code.
+                            </p>
+                            <div class="project-tags">
+                                <span class="pill mono">Electron</span>
+                                <span class="pill mono">JavaScript</span>
+                                <span class="pill mono">PPTX / XML</span>
+                                <span class="pill mono">Stage Wi-Fi QR</span>
+                            </div>
+                            <div class="project-footer">
+                                <button type="button" class="text-link">
+                                    Lihat detail pop-up
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M5 12h14M12 5l7 7-7 7"></path>
+                                    </svg>
+                                </button>
+                                <a href="https://jcworship.vercel.app/" target="_blank" rel="noopener noreferrer" class="muted-link">
+                                    Kunjungi situs
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 4: Python Automation & Data Pipeline -->
+                    <article class="project-card reveal" data-project="python-pipeline" data-tags="umum python">
                         <div class="project-thumb" aria-hidden="true">
                             <svg viewBox="0 0 400 250" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
                                 <rect width="400" height="250" fill="#10141a"/>
@@ -1813,10 +1891,10 @@
                                 <rect x="38" y="182" width="324" height="24" rx="4" fill="#10141a" stroke="#232a36"/>
                                 <rect x="46" y="191" width="210" height="6" rx="3" fill="#10b981" fill-opacity="0.7"/>
                             </svg>
-                            <span class="project-badge mono">Studi Kasus</span>
+                            <span class="project-badge mono">Umum · Studi Kasus</span>
                         </div>
                         <div class="project-body">
-                            <div class="project-meta mono">Automation &amp; Data Processing</div>
+                            <div class="project-meta mono">Umum · Automation &amp; Data Processing</div>
                             <h3 class="project-title">Otomasi Ekstraksi &amp; Sinkronisasi Data</h3>
                             <p class="project-summary">
                                 Layanan Python terjadwal untuk mengambil data web, membersihkan duplikasi dengan Pandas, dan sinkronisasi ke PostgreSQL serta ekspor laporan.
@@ -2216,7 +2294,7 @@
             // Project pop-up modal data
             const projectDetails = {
                 laporinaja: {
-                    meta: 'Web Application · Public Service',
+                    meta: 'Umum · Public Service Web App',
                     title: 'LaporinAja — Platform Pengaduan Masyarakat',
                     summary: 'Aplikasi layanan pengaduan dan aspirasi publik yang menghubungkan warga dengan portal admin penanganan laporan secara terstruktur.',
                     points: [
@@ -2225,11 +2303,10 @@
                         'Pemisahan antarmuka frontend dan backend API untuk kemudahan pemeliharaan dan deployment.'
                     ],
                     tags: ['React', 'Laravel', 'PHP', 'REST API', 'MySQL'],
-                    url: 'https://laporin-aja-id.vercel.app/',
-                    repoUrl: 'https://github.com/Dacortez30'
+                    url: 'https://laporin-aja-id.vercel.app/'
                 },
                 cintabaca: {
-                    meta: 'Digital Library · Laravel Monolith',
+                    meta: 'Umum · Digital Library (Laravel Monolith)',
                     title: 'CintaBaca — Perpustakaan Digital E-Book',
                     summary: 'Platform perpustakaan digital cerita dan buku bergambar ramah anak yang menyediakan katalog koleksi, pembaca buku berbasis web, sistem akun pengguna, ulasan rating, serta transaksi akses premium.',
                     points: [
@@ -2240,11 +2317,24 @@
                         'Dideploy pada web server LiteSpeed dengan HTTPS dan header keamanan (HSTS, X-Content-Type-Options).'
                     ],
                     tags: ['PHP 8.3', 'Laravel', 'Blade', 'Tailwind CSS', 'JavaScript Fetch', 'Midtrans API', 'LiteSpeed'],
-                    url: 'https://ebook.cintabaca.org',
-                    repoUrl: 'https://github.com/Dacortez30'
+                    url: 'https://ebook.cintabaca.org'
+                },
+                jcworship: {
+                    meta: 'Gereja · Windows Desktop Application',
+                    title: 'JCWorship Studio — Software Presentasi Ibadah Gereja',
+                    summary: 'Aplikasi desktop Windows gratis dan 100% offline untuk operator multimedia gereja, dilengkapi landing page sekaligus simulasi interaktif panel operator.',
+                    points: [
+                        'Dibangun dengan Electron dan JavaScript sebagai aplikasi portable .EXE untuk Windows 10/11 (64-bit) yang berjalan tanpa internet.',
+                        'Dual-Screen Proyektor otomatis ke monitor kedua lengkap dengan kontrol cepat Go Live (F5), Clear, Blackout, Logo Standby, dan Green Screen OBS.',
+                        'Impor PowerPoint (.pptx/.ppt) dua mode (PPT Asli 16:9 dan konversi ke slide lirik editable) memakai fast-xml-parser & jszip, serta kompatibel dengan EasyWorship (.ewsched, .txt/.rtf).',
+                        'Dukungan 66 kitab Alkitab offline via Import JSON (Alkitab Yang Terbuka / AYT), background gambar/video (.mp4/.webm) per lagu, dan musik latar doa.',
+                        'Stage Display lokal via Wi-Fi & QR Code (qrcode) sehingga Worship Leader dan pemusik dapat memantau lirik dan timer ibadah dari HP/tablet.'
+                    ],
+                    tags: ['Electron', 'JavaScript', 'HTML/CSS', 'fast-xml-parser', 'jszip', 'qrcode', 'Vercel'],
+                    url: 'https://jcworship.vercel.app/'
                 },
                 'python-pipeline': {
-                    meta: 'Studi Kasus · Automation & Data Processing',
+                    meta: 'Umum · Automation & Data Processing',
                     title: 'Otomasi Ekstraksi & Sinkronisasi Data',
                     summary: 'Pipeline Python untuk mengumpulkan data produk/referensi secara terjadwal, menormalisasi format, dan menyajikan ringkasan laporan.',
                     points: [
@@ -2253,8 +2343,7 @@
                         'Sinkronisasi upsert ke PostgreSQL serta ekspor laporan ke Excel/CSV dan endpoint FastAPI.'
                     ],
                     tags: ['Python 3', 'FastAPI', 'Pandas', 'BeautifulSoup', 'PostgreSQL'],
-                    url: '',
-                    repoUrl: 'https://github.com/Dacortez30'
+                    url: ''
                 }
             };
 
@@ -2312,9 +2401,6 @@
                 const links = [];
                 if (item.url) {
                     links.push(`<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Kunjungi Live Site</a>`);
-                }
-                if (item.repoUrl) {
-                    links.push(`<a href="${item.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Lihat Repository</a>`);
                 }
                 modalLinkWrap.innerHTML = links.join('');
 
